@@ -1,0 +1,195 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 6px);
+  --radius-3xl: calc(var(--radius) + 8px);
+  --radius-4xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-signal-cyan: var(--signal-cyan);
+  --color-signal-emerald: var(--signal-emerald);
+  --color-signal-amber: var(--signal-amber);
+  --color-signal-rose: var(--signal-rose);
+  --color-surface-elevated: var(--surface-elevated);
+  --font-serif: "Cochin", "Bodoni Moda", Georgia, serif;
+  --font-sans: "Jost", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Dior Atelier — Default Light Luxury Palette */
+:root {
+  --radius: 0.25rem;
+  --background: oklch(1 0 0);                    /* Alabaster #FFFFFF */
+  --foreground: oklch(0.16 0.004 60);            /* Couture Jet #0E0E0E */
+  --card: oklch(0.996 0.002 80);                 /* Pure Silk Card */
+  --card-foreground: oklch(0.16 0.004 60);
+  --popover: oklch(0.996 0.002 80);
+  --popover-foreground: oklch(0.16 0.004 60);
+  --primary: oklch(0.65 0.088 78);               /* Champagne Gold #B5945B */
+  --primary-foreground: oklch(0.995 0.002 80);
+  --secondary: oklch(0.968 0.006 80);            /* Silk Pearl #F5F3EF */
+  --secondary-foreground: oklch(0.2 0.005 60);
+  --muted: oklch(0.965 0.006 80);                /* Silk Pearl */
+  --muted-foreground: oklch(0.52 0.008 65);      /* Gris Dior Stone #736E6A */
+  --accent: oklch(0.95 0.014 82);                /* Warm Champagne Wash */
+  --accent-foreground: oklch(0.16 0.004 60);
+  --destructive: oklch(0.45 0.165 18);           /* Rouge Dior #9B1B30 */
+  --destructive-foreground: oklch(0.99 0.002 80);
+  --border: oklch(0.91 0.008 80);                /* Hairline Gris Dior #E6E2DC */
+  --input: oklch(0.89 0.009 80);
+  --ring: oklch(0.65 0.088 78);                  /* Champagne Gold */
+  --chart-1: oklch(0.65 0.088 78);
+  --chart-2: oklch(0.48 0.065 162);
+  --chart-3: oklch(0.45 0.165 18);
+  --chart-4: oklch(0.52 0.008 65);
+  --chart-5: oklch(0.22 0.006 60);
+  --sidebar: oklch(0.985 0.004 80);              /* Silk Pearl #FAF9F7 */
+  --sidebar-foreground: oklch(0.18 0.005 60);
+  --sidebar-primary: oklch(0.16 0.004 60);       /* Jet Black Active */
+  --sidebar-primary-foreground: oklch(0.995 0.002 80);
+  --sidebar-accent: oklch(0.955 0.009 80);
+  --sidebar-accent-foreground: oklch(0.16 0.004 60);
+  --sidebar-border: oklch(0.91 0.008 80);
+  --sidebar-ring: oklch(0.65 0.088 78);
+  --signal-cyan: oklch(0.62 0.09 78);            /* Champagne Gold Signal */
+  --signal-emerald: oklch(0.47 0.065 162);       /* Botanical Sage #3E6354 */
+  --signal-amber: oklch(0.68 0.115 74);          /* Warm Brass */
+  --signal-rose: oklch(0.45 0.165 18);           /* Rouge Dior #9B1B30 */
+  --surface-elevated: oklch(0.985 0.004 80);
+}
+
+/* Dior Noir — Dark Luxury Palette */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.145 0.003 260);          /* Obsidian #0B0B0C */
+  --foreground: oklch(0.965 0.006 80);           /* Alabaster #F7F5F2 */
+  --card: oklch(0.185 0.004 260);                /* Satin Charcoal #141416 */
+  --card-foreground: oklch(0.965 0.006 80);
+  --popover: oklch(0.2 0.004 260);
+  --popover-foreground: oklch(0.965 0.006 80);
+  --primary: oklch(0.75 0.082 78);               /* Brushed Champagne #C8AB78 */
+  --primary-foreground: oklch(0.145 0.003 260);
+  --secondary: oklch(0.225 0.005 70);
+  --secondary-foreground: oklch(0.95 0.006 80);
+  --muted: oklch(0.215 0.005 70);
+  --muted-foreground: oklch(0.68 0.012 75);      /* Warm Stone */
+  --accent: oklch(0.25 0.016 78);
+  --accent-foreground: oklch(0.965 0.006 80);
+  --destructive: oklch(0.56 0.165 18);           /* Rouge Dior Noir */
+  --destructive-foreground: oklch(0.97 0.005 80);
+  --border: oklch(0.275 0.008 75);
+  --input: oklch(0.265 0.008 75);
+  --ring: oklch(0.75 0.082 78);
+  --chart-1: oklch(0.75 0.082 78);
+  --chart-2: oklch(0.62 0.075 162);
+  --chart-3: oklch(0.56 0.165 18);
+  --chart-4: oklch(0.68 0.012 75);
+  --chart-5: oklch(0.88 0.01 80);
+  --sidebar: oklch(0.165 0.004 260);
+  --sidebar-foreground: oklch(0.94 0.007 80);
+  --sidebar-primary: oklch(0.75 0.082 78);
+  --sidebar-primary-foreground: oklch(0.145 0.003 260);
+  --sidebar-accent: oklch(0.23 0.01 75);
+  --sidebar-accent-foreground: oklch(0.965 0.006 80);
+  --sidebar-border: oklch(0.255 0.007 75);
+  --sidebar-ring: oklch(0.75 0.082 78);
+  --signal-cyan: oklch(0.75 0.082 78);           /* Brushed Champagne */
+  --signal-emerald: oklch(0.62 0.075 162);       /* Botanical Sage */
+  --signal-amber: oklch(0.78 0.105 75);          /* Burnished Gold */
+  --signal-rose: oklch(0.58 0.165 18);           /* Rouge Dior */
+  --surface-elevated: oklch(0.21 0.005 260);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.lab-grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 40%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes signal-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+.animate-signal-pulse {
+  animation: signal-pulse 1.1s ease-in-out infinite;
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
