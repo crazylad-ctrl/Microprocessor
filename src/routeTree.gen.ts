@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArchitectureRouteImport } from './routes/architecture'
 import { Route as AssignmentsRouteImport } from './routes/assignments'
+import { Route as ContributeRouteImport } from './routes/contribute'
 import { Route as ExamsRouteImport } from './routes/exams'
 import { Route as HardwareRouteImport } from './routes/hardware'
 import { Route as HelpingMaterialsRouteImport } from './routes/helping-materials'
@@ -43,6 +44,11 @@ const ArchitectureRoute = ArchitectureRouteImport.update({
 const AssignmentsRoute = AssignmentsRouteImport.update({
   id: '/assignments',
   path: '/assignments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContributeRoute = ContributeRouteImport.update({
+  id: '/contribute',
+  path: '/contribute',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamsRoute = ExamsRouteImport.update({
@@ -135,6 +141,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/architecture': typeof ArchitectureRoute
   '/assignments': typeof AssignmentsRoute
+  '/contribute': typeof ContributeRoute
   '/exams': typeof ExamsRoute
   '/hardware': typeof HardwareRoute
   '/helping-materials': typeof HelpingMaterialsRoute
@@ -157,6 +164,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/architecture': typeof ArchitectureRoute
   '/assignments': typeof AssignmentsRoute
+  '/contribute': typeof ContributeRoute
   '/exams': typeof ExamsRoute
   '/hardware': typeof HardwareRoute
   '/helping-materials': typeof HelpingMaterialsRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/architecture': typeof ArchitectureRoute
   '/assignments': typeof AssignmentsRoute
+  '/contribute': typeof ContributeRoute
   '/exams': typeof ExamsRoute
   '/hardware': typeof HardwareRoute
   '/helping-materials': typeof HelpingMaterialsRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/'
     | '/architecture'
     | '/assignments'
+    | '/contribute'
     | '/exams'
     | '/hardware'
     | '/helping-materials'
@@ -226,6 +236,7 @@ export interface FileRouteTypes {
     | '/'
     | '/architecture'
     | '/assignments'
+    | '/contribute'
     | '/exams'
     | '/hardware'
     | '/helping-materials'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/'
     | '/architecture'
     | '/assignments'
+    | '/contribute'
     | '/exams'
     | '/hardware'
     | '/helping-materials'
@@ -271,6 +283,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArchitectureRoute: typeof ArchitectureRoute
   AssignmentsRoute: typeof AssignmentsRoute
+  ContributeRoute: typeof ContributeRoute
   ExamsRoute: typeof ExamsRoute
   HardwareRoute: typeof HardwareRoute
   HelpingMaterialsRoute: typeof HelpingMaterialsRoute
@@ -311,6 +324,13 @@ declare module '@tanstack/react-router' {
       path: '/assignments'
       fullPath: '/assignments'
       preLoaderRoute: typeof AssignmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contribute': {
+      id: '/contribute'
+      path: '/contribute'
+      fullPath: '/contribute'
+      preLoaderRoute: typeof ContributeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exams': {
@@ -439,6 +459,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArchitectureRoute: ArchitectureRoute,
   AssignmentsRoute: AssignmentsRoute,
+  ContributeRoute: ContributeRoute,
   ExamsRoute: ExamsRoute,
   HardwareRoute: HardwareRoute,
   HelpingMaterialsRoute: HelpingMaterialsRoute,

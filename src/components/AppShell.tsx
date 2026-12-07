@@ -3,11 +3,13 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Activity, Award, BookOpen, Box, BrainCircuit, ChevronLeft, CircuitBoard, Clock,
   Cpu, FileCode2, FileText, FlaskConical, FolderCode, Gauge, GraduationCap, Keyboard,
-  Library, Menu, Moon, Network, Search, Settings, Sun, X, Zap,
+  Library, Menu, Moon, Network, Search, Settings, Sun, Upload, X, Zap,
   type LucideIcon,
 } from "lucide-react";
 import type { ModulePath } from "@/components/LabUi";
 import { VideoSidePanel, VideoSidePanelTrigger } from "@/components/VideoSidePanel";
+import { StudyAudioDock } from "@/components/StudyAudioDock";
+import { PomodoroDock } from "@/components/PomodoroDock";
 import { Toaster } from "@/components/ui/sonner";
 import { useMicroLabStore } from "@/store/microlabStore";
 import { cn } from "@/lib/utils";
@@ -39,6 +41,7 @@ const NAV: Array<{ section: string; items: Array<{ to: ModulePath; label: string
   { section: "Library", items: [
     { to: "/reference", label: "Reference Library", icon: Library },
     { to: "/helping-materials", label: "Helping Materials", icon: FileText },
+    { to: "/contribute", label: "Contribute Resources", icon: Upload },
     { to: "/projects", label: "My Projects", icon: FolderCode },
     { to: "/progress", label: "Progress & Analytics", icon: Award },
     { to: "/settings", label: "Settings", icon: Settings },
@@ -101,6 +104,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           {query && <div className="absolute top-11 w-full overflow-hidden rounded-lg border bg-popover p-1 shadow-xl">{results.length ? results.map((r) => <Link key={r.to} to={r.to} onClick={() => setQuery("")} className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"><r.icon className="size-4 text-primary" />{r.label}</Link>) : <p className="p-3 text-sm text-muted-foreground">No matching module</p>}</div>}
         </div>
         <div className="ml-auto hidden items-center gap-2 rounded-md border bg-card px-3 py-1.5 font-mono text-[10px] text-muted-foreground md:flex"><span className="size-1.5 rounded-full bg-signal-emerald animate-signal-pulse" />LOCAL ENGINE ONLINE</div>
+        <PomodoroDock />
+        <StudyAudioDock />
         <VideoSidePanelTrigger />
         <button onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))} className="grid size-9 place-items-center rounded-md border bg-card text-muted-foreground hover:text-foreground" aria-label="Toggle color theme">{state.theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}</button>
       </header>
