@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0B0F17"/>
-  <rect x="16" y="16" width="32" height="32" rx="6" fill="#131B2B" stroke="#38BDF8" stroke-width="2.5"/>
-  <rect x="24" y="24" width="16" height="16" rx="2.5" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="2"/>
-  <circle cx="32" cy="32" r="3" fill="#38BDF8"/>
-  <path d="M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="4" y="4" width="56" height="56" rx="6" fill="#0F1D2C"/>
+  <rect x="8.5" y="8.5" width="47" height="47" rx="3" stroke="#8F341A" stroke-width="1.5"/>
+  <path d="M22 1V4M42 1V4M22 60V63M42 60V63M1 22H4M1 42H4M60 22H63M60 42H63" stroke="#D48455" stroke-width="2" stroke-linecap="square"/>
+  <circle cx="15" cy="15" r="2.2" fill="#D48455"/>
+  <text x="32" y="40" text-anchor="middle" fill="#F6F2EB" font-family="Didot, Baskerville, Georgia, 'Times New Roman', serif" font-size="33" font-weight="500">μ</text>
 </svg>
