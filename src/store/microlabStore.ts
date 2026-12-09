@@ -152,18 +152,26 @@ const listeners = new Set<() => void>();
 let cachedState: MicroLabState = INITIAL_STATE;
 let hydratedFromStorage = false;
 
+function applyThemeClass(theme: "dark" | "light"): void {
+  if (typeof document !== "undefined") {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+  }
+}
+
 function loadFromStorage(): MicroLabState {
   if (typeof window === "undefined") return INITIAL_STATE;
   if (hydratedFromStorage) return cachedState;
   hydratedFromStorage = true;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return cachedState;
-    const parsed = JSON.parse(raw) as Partial<MicroLabState>;
-    cachedState = { ...INITIAL_STATE, ...parsed };
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<MicroLabState>;
+      cachedState = { ...INITIAL_STATE, ...parsed };
+    }
   } catch {
     cachedState = INITIAL_STATE;
   }
+  applyThemeClass(cachedState.theme);
   return cachedState;
 }
 
@@ -171,6 +179,7 @@ export function updateMicroLabState(updater: (prev: MicroLabState) => MicroLabSt
   const prev = loadFromStorage();
   const next = updater(prev);
   cachedState = next;
+  applyThemeClass(next.theme);
   if (typeof window !== "undefined") {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
@@ -182,7 +191,7 @@ export function updateMicroLabState(updater: (prev: MicroLabState) => MicroLabSt
 }
 
 export function useMicroLabStore() {
-  const [state, setState] = useState<MicroLabState>(INITIAL_STATE);
+  const [state, setState] = useState<MicroLabState>(() => (hydratedFromStorage ? cachedState : INITIAL_STATE));
 
   useEffect(() => {
     setState(loadFromStorage());
@@ -192,11 +201,6 @@ export function useMicroLabStore() {
       listeners.delete(listener);
     };
   }, []);
-
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    document.documentElement.classList.toggle("dark", state.theme === "dark");
-  }, [state.theme]);
 
   const recordExecution = useCallback((processor: ProcessorKind) => {
     const today = new Date().toISOString().slice(0, 10);

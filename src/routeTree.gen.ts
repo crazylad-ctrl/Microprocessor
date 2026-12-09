@@ -10,18 +10,22 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiTutorRouteImport } from './routes/ai-tutor'
 import { Route as ArchitectureRouteImport } from './routes/architecture'
 import { Route as AssignmentsRouteImport } from './routes/assignments'
 import { Route as ContributeRouteImport } from './routes/contribute'
 import { Route as ExamsRouteImport } from './routes/exams'
+import { Route as FocusAudioRouteImport } from './routes/focus-audio'
 import { Route as HardwareRouteImport } from './routes/hardware'
 import { Route as HelpingMaterialsRouteImport } from './routes/helping-materials'
 import { Route as InterfacingRouteImport } from './routes/interfacing'
 import { Route as InterruptsRouteImport } from './routes/interrupts'
 import { Route as LabsRouteImport } from './routes/labs'
 import { Route as LearnRouteImport } from './routes/learn'
+import { Route as LecturesRouteImport } from './routes/lectures'
 import { Route as PastQuestionsRouteImport } from './routes/past-questions'
 import { Route as PastSolutionsRouteImport } from './routes/past-solutions'
+import { Route as PomodoroRouteImport } from './routes/pomodoro'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ProjectsRouteImport } from './routes/projects'
@@ -34,6 +38,11 @@ import { Route as TimingRouteImport } from './routes/timing'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiTutorRoute = AiTutorRouteImport.update({
+  id: '/ai-tutor',
+  path: '/ai-tutor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArchitectureRoute = ArchitectureRouteImport.update({
@@ -54,6 +63,11 @@ const ContributeRoute = ContributeRouteImport.update({
 const ExamsRoute = ExamsRouteImport.update({
   id: '/exams',
   path: '/exams',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FocusAudioRoute = FocusAudioRouteImport.update({
+  id: '/focus-audio',
+  path: '/focus-audio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HardwareRoute = HardwareRouteImport.update({
@@ -86,6 +100,11 @@ const LearnRoute = LearnRouteImport.update({
   path: '/learn',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LecturesRoute = LecturesRouteImport.update({
+  id: '/lectures',
+  path: '/lectures',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PastQuestionsRoute = PastQuestionsRouteImport.update({
   id: '/past-questions',
   path: '/past-questions',
@@ -94,6 +113,11 @@ const PastQuestionsRoute = PastQuestionsRouteImport.update({
 const PastSolutionsRoute = PastSolutionsRouteImport.update({
   id: '/past-solutions',
   path: '/past-solutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PomodoroRoute = PomodoroRouteImport.update({
+  id: '/pomodoro',
+  path: '/pomodoro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PracticeRoute = PracticeRouteImport.update({
@@ -139,18 +163,22 @@ const TimingRoute = TimingRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-tutor': typeof AiTutorRoute
   '/architecture': typeof ArchitectureRoute
   '/assignments': typeof AssignmentsRoute
   '/contribute': typeof ContributeRoute
   '/exams': typeof ExamsRoute
+  '/focus-audio': typeof FocusAudioRoute
   '/hardware': typeof HardwareRoute
   '/helping-materials': typeof HelpingMaterialsRoute
   '/interfacing': typeof InterfacingRoute
   '/interrupts': typeof InterruptsRoute
   '/labs': typeof LabsRoute
   '/learn': typeof LearnRoute
+  '/lectures': typeof LecturesRoute
   '/past-questions': typeof PastQuestionsRoute
   '/past-solutions': typeof PastSolutionsRoute
+  '/pomodoro': typeof PomodoroRoute
   '/practice': typeof PracticeRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
@@ -162,18 +190,22 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-tutor': typeof AiTutorRoute
   '/architecture': typeof ArchitectureRoute
   '/assignments': typeof AssignmentsRoute
   '/contribute': typeof ContributeRoute
   '/exams': typeof ExamsRoute
+  '/focus-audio': typeof FocusAudioRoute
   '/hardware': typeof HardwareRoute
   '/helping-materials': typeof HelpingMaterialsRoute
   '/interfacing': typeof InterfacingRoute
   '/interrupts': typeof InterruptsRoute
   '/labs': typeof LabsRoute
   '/learn': typeof LearnRoute
+  '/lectures': typeof LecturesRoute
   '/past-questions': typeof PastQuestionsRoute
   '/past-solutions': typeof PastSolutionsRoute
+  '/pomodoro': typeof PomodoroRoute
   '/practice': typeof PracticeRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
@@ -186,18 +218,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-tutor': typeof AiTutorRoute
   '/architecture': typeof ArchitectureRoute
   '/assignments': typeof AssignmentsRoute
   '/contribute': typeof ContributeRoute
   '/exams': typeof ExamsRoute
+  '/focus-audio': typeof FocusAudioRoute
   '/hardware': typeof HardwareRoute
   '/helping-materials': typeof HelpingMaterialsRoute
   '/interfacing': typeof InterfacingRoute
   '/interrupts': typeof InterruptsRoute
   '/labs': typeof LabsRoute
   '/learn': typeof LearnRoute
+  '/lectures': typeof LecturesRoute
   '/past-questions': typeof PastQuestionsRoute
   '/past-solutions': typeof PastSolutionsRoute
+  '/pomodoro': typeof PomodoroRoute
   '/practice': typeof PracticeRoute
   '/progress': typeof ProgressRoute
   '/projects': typeof ProjectsRoute
@@ -211,18 +247,22 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ai-tutor'
     | '/architecture'
     | '/assignments'
     | '/contribute'
     | '/exams'
+    | '/focus-audio'
     | '/hardware'
     | '/helping-materials'
     | '/interfacing'
     | '/interrupts'
     | '/labs'
     | '/learn'
+    | '/lectures'
     | '/past-questions'
     | '/past-solutions'
+    | '/pomodoro'
     | '/practice'
     | '/progress'
     | '/projects'
@@ -234,18 +274,22 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/ai-tutor'
     | '/architecture'
     | '/assignments'
     | '/contribute'
     | '/exams'
+    | '/focus-audio'
     | '/hardware'
     | '/helping-materials'
     | '/interfacing'
     | '/interrupts'
     | '/labs'
     | '/learn'
+    | '/lectures'
     | '/past-questions'
     | '/past-solutions'
+    | '/pomodoro'
     | '/practice'
     | '/progress'
     | '/projects'
@@ -257,18 +301,22 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/ai-tutor'
     | '/architecture'
     | '/assignments'
     | '/contribute'
     | '/exams'
+    | '/focus-audio'
     | '/hardware'
     | '/helping-materials'
     | '/interfacing'
     | '/interrupts'
     | '/labs'
     | '/learn'
+    | '/lectures'
     | '/past-questions'
     | '/past-solutions'
+    | '/pomodoro'
     | '/practice'
     | '/progress'
     | '/projects'
@@ -281,18 +329,22 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiTutorRoute: typeof AiTutorRoute
   ArchitectureRoute: typeof ArchitectureRoute
   AssignmentsRoute: typeof AssignmentsRoute
   ContributeRoute: typeof ContributeRoute
   ExamsRoute: typeof ExamsRoute
+  FocusAudioRoute: typeof FocusAudioRoute
   HardwareRoute: typeof HardwareRoute
   HelpingMaterialsRoute: typeof HelpingMaterialsRoute
   InterfacingRoute: typeof InterfacingRoute
   InterruptsRoute: typeof InterruptsRoute
   LabsRoute: typeof LabsRoute
   LearnRoute: typeof LearnRoute
+  LecturesRoute: typeof LecturesRoute
   PastQuestionsRoute: typeof PastQuestionsRoute
   PastSolutionsRoute: typeof PastSolutionsRoute
+  PomodoroRoute: typeof PomodoroRoute
   PracticeRoute: typeof PracticeRoute
   ProgressRoute: typeof ProgressRoute
   ProjectsRoute: typeof ProjectsRoute
@@ -310,6 +362,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-tutor': {
+      id: '/ai-tutor'
+      path: '/ai-tutor'
+      fullPath: '/ai-tutor'
+      preLoaderRoute: typeof AiTutorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/architecture': {
@@ -338,6 +397,13 @@ declare module '@tanstack/react-router' {
       path: '/exams'
       fullPath: '/exams'
       preLoaderRoute: typeof ExamsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/focus-audio': {
+      id: '/focus-audio'
+      path: '/focus-audio'
+      fullPath: '/focus-audio'
+      preLoaderRoute: typeof FocusAudioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hardware': {
@@ -382,6 +448,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lectures': {
+      id: '/lectures'
+      path: '/lectures'
+      fullPath: '/lectures'
+      preLoaderRoute: typeof LecturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/past-questions': {
       id: '/past-questions'
       path: '/past-questions'
@@ -394,6 +467,13 @@ declare module '@tanstack/react-router' {
       path: '/past-solutions'
       fullPath: '/past-solutions'
       preLoaderRoute: typeof PastSolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomodoro': {
+      id: '/pomodoro'
+      path: '/pomodoro'
+      fullPath: '/pomodoro'
+      preLoaderRoute: typeof PomodoroRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/practice': {
@@ -457,18 +537,22 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiTutorRoute: AiTutorRoute,
   ArchitectureRoute: ArchitectureRoute,
   AssignmentsRoute: AssignmentsRoute,
   ContributeRoute: ContributeRoute,
   ExamsRoute: ExamsRoute,
+  FocusAudioRoute: FocusAudioRoute,
   HardwareRoute: HardwareRoute,
   HelpingMaterialsRoute: HelpingMaterialsRoute,
   InterfacingRoute: InterfacingRoute,
   InterruptsRoute: InterruptsRoute,
   LabsRoute: LabsRoute,
   LearnRoute: LearnRoute,
+  LecturesRoute: LecturesRoute,
   PastQuestionsRoute: PastQuestionsRoute,
   PastSolutionsRoute: PastSolutionsRoute,
+  PomodoroRoute: PomodoroRoute,
   PracticeRoute: PracticeRoute,
   ProgressRoute: ProgressRoute,
   ProjectsRoute: ProjectsRoute,

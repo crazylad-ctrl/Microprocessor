@@ -1,249 +1,239 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, Timer, X } from "lucide-react";
-import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-type PomodoroMode = "focus25" | "deep50" | "short5" | "long15";
+type ModeKey = "focus" | "deep" | "short" | "long";
 
-const MODES: Array<{ id: PomodoroMode; label: string; minutes: number; isBreak: boolean }> = [
-  { id: "focus25", label: "Focus 25m", minutes: 25, isBreak: false },
-  { id: "deep50", label: "Deep 50m", minutes: 50, isBreak: false },
-  { id: "short5", label: "Break 5m", minutes: 5, isBreak: true },
-  { id: "long15", label: "Break 15m", minutes: 15, isBreak: true },
-];
-
-const SESSIONS_KEY = "microlab:pomodoro-sessions";
-
-function todayKey(): string {
-  return new Date().toISOString().slice(0, 10);
-}
-
-function formatClock(totalSeconds: number): string {
-  const mins = Math.floor(totalSeconds / 60);
-  const secs = totalSeconds % 60;
-  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-}
+const MODES: Record<ModeKey, { label: string; minutes: number }> = {
+  focus: { label: "25m Focus", minutes: 25 },
+  deep: { label: "50m Deep", minutes: 50 },
+  short: { label: "5m Break", minutes: 5 },
+  long: { label: "15m Break", minutes: 15 },
+};
 
 function playGentleChime() {
-  if (typeof window === "undefined") return;
   try {
     const AudioCtx =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     const ctx = new AudioCtx();
     const now = ctx.currentTime;
-    const notes = [523.25, 659.25, 783.99]; // soft C5-E5-G5 chord
-    notes.forEach((freq, i) => {
+    [523.25, 659.25, 783.99].forEach((freq, idx) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now + i * 0.14);
-      gain.gain.setValueAtTime(0.0001, now + i * 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.14 + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 1.1);
+      osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+      gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.14 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.65);
       osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(now + i * 0.14);
-      osc.stop(now + i * 0.14 + 1.2);
+      osc.start(now + idx * 0.14);
+      osc.stop(now + idx * 0.14 + 0.7);
     });
-    window.setTimeout(() => {
-      void ctx.close();
-    }, 1800);
   } catch {
-    // ignore if audio context is unavailable
+    // Ignore audio context restriction errors
   }
 }
 
-export function PomodoroDock() {
+export function PomodoroDock({
+  variant = "header",
+  collapsed = false,
+}: {
+  variant?: "header" | "sidebar";
+  collapsed?: boolean;
+}) {
   const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<PomodoroMode>("focus25");
-  const [secondsLeft, setSecondsLeft] = useState(25 * 60);
+  const [mode, setMode] = useState<ModeKey>("focus");
+  const [secondsLeft, setSecondsLeft] = useState(MODES.focus.minutes * 60);
   const [running, setRunning] = useState(false);
-  const [completedToday, setCompletedToday] = useState(0);
-
-  const currentMode = MODES.find((m) => m.id === mode) ?? MODES[0]!;
-  const totalSeconds = currentMode.minutes * 60;
-  const progress = Math.max(0, Math.min(100, ((totalSeconds - secondsLeft) / totalSeconds) * 100));
-
-  const completedRef = useRef(completedToday);
-  completedRef.current = completedToday;
+  const [sessionsToday, setSessionsToday] = useState(0);
+  const intervalRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
     try {
-      const raw = window.localStorage.getItem(SESSIONS_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as { date?: string; count?: number };
-        if (parsed.date === todayKey() && typeof parsed.count === "number") {
-          setCompletedToday(parsed.count);
-        }
-      }
+      const key = `microlab_pomo_${new Date().toISOString().slice(0, 10)}`;
+      const saved = Number(window.localStorage.getItem(key) ?? "0");
+      if (!Number.isNaN(saved)) setSessionsToday(saved);
     } catch {
-      // ignore
+      // Ignore storage errors
     }
   }, []);
 
   useEffect(() => {
-    if (!running) return;
-    const id = window.setInterval(() => {
+    if (!running) {
+      if (intervalRef.current !== null) {
+        window.clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+      return;
+    }
+    intervalRef.current = window.setInterval(() => {
       setSecondsLeft((prev) => {
         if (prev <= 1) {
           setRunning(false);
           playGentleChime();
-          if (!currentMode.isBreak) {
-            const nextCount = completedRef.current + 1;
-            setCompletedToday(nextCount);
-            window.localStorage.setItem(
-              SESSIONS_KEY,
-              JSON.stringify({ date: todayKey(), count: nextCount }),
-            );
-            toast.success("Study session complete — time for a short break!");
-          } else {
-            toast.info("Break finished — ready for your next MicroLab session.");
+          if (mode === "focus" || mode === "deep") {
+            setSessionsToday((count) => {
+              const next = count + 1;
+              try {
+                const key = `microlab_pomo_${new Date().toISOString().slice(0, 10)}`;
+                window.localStorage.setItem(key, String(next));
+              } catch {
+                // Ignore storage errors
+              }
+              return next;
+            });
           }
           return 0;
         }
         return prev - 1;
       });
     }, 1000);
-    return () => window.clearInterval(id);
-  }, [running, currentMode.isBreak]);
+    return () => {
+      if (intervalRef.current !== null) {
+        window.clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    };
+  }, [running, mode]);
 
-  const switchMode = (nextMode: PomodoroMode) => {
-    const found = MODES.find((m) => m.id === nextMode) ?? MODES[0]!;
+  const selectMode = (nextMode: ModeKey) => {
     setMode(nextMode);
     setRunning(false);
-    setSecondsLeft(found.minutes * 60);
+    setSecondsLeft(MODES[nextMode].minutes * 60);
   };
 
   const resetTimer = () => {
     setRunning(false);
-    setSecondsLeft(currentMode.minutes * 60);
+    setSecondsLeft(MODES[mode].minutes * 60);
   };
 
-  const toggleRunning = () => {
-    if (secondsLeft === 0) {
-      setSecondsLeft(currentMode.minutes * 60);
-    }
-    setRunning((prev) => !prev);
-  };
+  const mins = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+  const secs = String(secondsLeft % 60).padStart(2, "0");
+  const formatted = `${mins}:${secs}`;
+  const isSidebar = variant === "sidebar";
 
   return (
-    <div className="relative">
-      <Button
+    <div className={cn(!isSidebar && "relative")}>
+      <button
         type="button"
-        variant="outline"
-        size="sm"
         onClick={() => setOpen((v) => !v)}
-        className={cn(
-          "h-9 gap-2 bg-card px-3 text-xs font-medium",
-          running && "border-primary/60 text-primary",
-        )}
-        aria-label="Open Pomodoro study timer"
+        title={isSidebar && collapsed ? `Pomodoro (${formatted})` : undefined}
+        aria-label="Toggle Pomodoro study timer"
+        className={
+          isSidebar
+            ? cn(
+                "mb-0.5 flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] transition-colors",
+                open || running
+                  ? "bg-sidebar-accent text-primary"
+                  : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+                collapsed && "justify-center px-0",
+              )
+            : cn(
+                "flex h-9 items-center gap-2 rounded-md border bg-card px-3 text-xs font-medium transition-colors hover:bg-accent",
+                running && "border-primary/50 text-primary",
+              )
+        }
       >
-        <Timer className="size-4 text-primary" />
-        <span className="font-mono tabular-nums">
-          {running || secondsLeft !== totalSeconds ? formatClock(secondsLeft) : "Pomodoro"}
-        </span>
-        {running && <span className="size-1.5 rounded-full bg-primary animate-pulse" />}
-      </Button>
+        <Timer className={cn("size-4 shrink-0", (open || running) && "text-primary")} />
+        {isSidebar ? (
+          !collapsed && (
+            <>
+              <span className="truncate">Pomodoro</span>
+              {running && (
+                <span className="ml-auto font-mono text-[11px] tabular-nums text-primary">
+                  {formatted}
+                </span>
+              )}
+            </>
+          )
+        ) : (
+          <span className="hidden font-mono tabular-nums sm:inline">
+            {running ? formatted : "Pomodoro"}
+          </span>
+        )}
+      </button>
 
-      <div
-        className={cn(
-          "fixed right-4 top-20 z-50 w-[310px] max-w-[calc(100vw-2rem)] rounded-lg border bg-popover text-popover-foreground shadow-2xl transition-all duration-150",
-          open
-            ? "visible translate-y-0 opacity-100"
-            : "pointer-events-none invisible -translate-y-1 opacity-0",
-        )}
-      >
-        <div className="flex items-center justify-between border-b px-4 py-3">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-              ENEX 201 Study Timer
-            </p>
-            <h3 className="text-sm font-semibold">Pomodoro</h3>
+      {open && (
+        <div
+          className={cn(
+            "rounded-xl border border-border bg-card p-4 shadow-2xl",
+            isSidebar
+              ? cn(
+                  "fixed bottom-4 left-4 right-4 z-[60] sm:right-auto sm:w-80",
+                  collapsed ? "lg:left-[76px]" : "lg:left-[268px]",
+                )
+              : "absolute right-0 top-11 z-50 w-80",
+          )}
+        >
+          <div className="mb-3 flex items-center justify-between">
+            <div>
+              <p className="text-xs font-semibold tracking-tight text-foreground">Pomodoro Timer</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                {sessionsToday} {sessionsToday === 1 ? "session" : "sessions"} today
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
+              aria-label="Close Pomodoro timer"
+            >
+              <X className="size-4" />
+            </button>
           </div>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-7"
-            onClick={() => setOpen(false)}
-            aria-label="Close Pomodoro timer"
-          >
-            <X className="size-4" />
-          </Button>
-        </div>
 
-        <div className="space-y-4 p-4">
-          <div className="grid grid-cols-2 gap-1.5">
-            {MODES.map((item) => (
+          <div className="mb-3 grid grid-cols-2 gap-1.5">
+            {(Object.keys(MODES) as ModeKey[]).map((key) => (
               <button
-                key={item.id}
+                key={key}
                 type="button"
-                onClick={() => switchMode(item.id)}
+                onClick={() => selectMode(key)}
                 className={cn(
-                  "rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors",
-                  mode === item.id
-                    ? "border-primary/60 bg-primary/10 text-primary"
-                    : "bg-card text-muted-foreground hover:text-foreground",
+                  "rounded-md border px-2.5 py-1.5 text-xs transition-colors",
+                  mode === key
+                    ? "border-primary bg-primary/10 font-medium text-primary"
+                    : "border-border bg-background text-muted-foreground hover:text-foreground",
                 )}
               >
-                {item.label}
+                {MODES[key].label}
               </button>
             ))}
           </div>
 
-          <div className="rounded-md border bg-muted/30 px-4 py-5 text-center">
+          <div className="mb-4 rounded-lg border border-border bg-background py-4 text-center">
             <p className="font-mono text-4xl font-semibold tracking-tight tabular-nums text-foreground">
-              {formatClock(secondsLeft)}
+              {formatted}
             </p>
             <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-              {currentMode.isBreak ? "Break Time" : "Focus Block"}
+              {MODES[mode].label}
             </p>
-            <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-              <div
-                className="h-full bg-primary transition-[width] duration-300"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <Button type="button" onClick={toggleRunning} className="flex-1 gap-2 text-xs">
-              {running ? (
-                <>
-                  <Pause className="size-3.5" />
-                  Pause
-                </>
-              ) : (
-                <>
-                  <Play className="size-3.5" />
-                  {secondsLeft === totalSeconds || secondsLeft === 0 ? "Start" : "Resume"}
-                </>
-              )}
-            </Button>
-            <Button
+            <button
               type="button"
-              variant="outline"
-              size="icon"
+              onClick={() => {
+                if (secondsLeft === 0) setSecondsLeft(MODES[mode].minutes * 60);
+                setRunning((v) => !v);
+              }}
+              className="flex flex-1 items-center justify-center gap-2 rounded-md bg-primary px-3 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              {running ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+              {running ? "Pause" : "Start"}
+            </button>
+            <button
+              type="button"
               onClick={resetTimer}
-              className="size-9"
+              className="flex items-center justify-center rounded-md border border-border bg-background px-3 py-2 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
               aria-label="Reset timer"
             >
-              <RotateCcw className="size-4" />
-            </Button>
-          </div>
-
-          <div className="flex items-center justify-between border-t pt-2.5 font-mono text-[10px] text-muted-foreground">
-            <span>COMPLETED TODAY</span>
-            <span className="text-foreground">
-              {completedToday} {completedToday === 1 ? "session" : "sessions"}
-            </span>
+              <RotateCcw className="size-3.5" />
+            </button>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

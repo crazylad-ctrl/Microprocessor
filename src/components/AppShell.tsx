@@ -3,16 +3,46 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Activity, Award, BookOpen, Box, BrainCircuit, ChevronLeft, CircuitBoard, Clock,
   Cpu, FileCode2, FileText, FlaskConical, FolderCode, Gauge, GraduationCap, Keyboard,
-  Library, Menu, Moon, Network, Search, Settings, Sun, Upload, X, Zap,
+  Headphones, Library, Menu, Moon, Network, PanelRightOpen, Search, Settings, Sparkles, Sun, Timer, Upload, X, Zap,
   type LucideIcon,
 } from "lucide-react";
 import type { ModulePath } from "@/components/LabUi";
+import type { ComponentProps as __ComponentProps } from "react";
 import { VideoSidePanel, VideoSidePanelTrigger } from "@/components/VideoSidePanel";
+import { AiTutorPanel, AiTutorPanelProvider, AiTutorPanelTrigger } from "@/components/AiTutorPanel";
 import { StudyAudioDock } from "@/components/StudyAudioDock";
 import { PomodoroDock } from "@/components/PomodoroDock";
 import { Toaster } from "@/components/ui/sonner";
 import { useMicroLabStore } from "@/store/microlabStore";
 import { cn } from "@/lib/utils";
+
+const NAV_HEX: Record<string, string> = {
+  "/": "00H",
+  "/learn": "01H",
+  "/simulator-8085": "85H",
+  "/simulator-8086": "86H",
+  "/architecture": "CPU",
+  "/timing": "CLK",
+  "/interfacing": "MEM",
+  "/interrupts": "INT",
+  "/hardware": "I/O",
+  "/practice": "ASM",
+  "/labs": "LAB",
+  "/assignments": "HW",
+  "/exams": "EXM",
+  "/pomodoro": "TMR",
+  "/focus-audio": "AUD",
+  "/lectures": "VID",
+  "/ai-tutor": "AI",
+  "/past-questions": "PYQ",
+  "/past-solutions": "SOL",
+  "/reference": "REF",
+  "/helping-materials": "DOC",
+  "/contribute": "ADD",
+  "/projects": "PRJ",
+  "/progress": "STS",
+  "/settings": "CFG",
+};
 
 const NAV: Array<{ section: string; items: Array<{ to: ModulePath; label: string; icon: LucideIcon }> }> = [
   { section: "Workspace", items: [
@@ -34,6 +64,12 @@ const NAV: Array<{ section: string; items: Array<{ to: ModulePath; label: string
     { to: "/assignments", label: "Assignments", icon: FileCode2 },
     { to: "/exams", label: "Quizzes & Exams", icon: GraduationCap },
   ]},
+  { section: "Study Tools", items: [
+    { to: "/pomodoro", label: "Pomodoro", icon: Timer },
+    { to: "/focus-audio", label: "Focus Audio", icon: Headphones },
+    { to: "/lectures", label: "Lectures", icon: PanelRightOpen },
+    { to: "/ai-tutor", label: "AI Tutor", icon: Sparkles },
+  ]},
   { section: "Past Papers", items: [
     { to: "/past-questions", label: "Past Year Questions", icon: FileText },
     { to: "/past-solutions", label: "Past Year Solutions", icon: Clock },
@@ -48,7 +84,7 @@ const NAV: Array<{ section: string; items: Array<{ to: ModulePath; label: string
   ]},
 ];
 
-export function AppShell({ children }: { children: ReactNode }) {
+function __AppShellContent({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { state, update } = useMicroLabStore();
   const [collapsed, setCollapsed] = useState(false);
@@ -73,21 +109,43 @@ export function AppShell({ children }: { children: ReactNode }) {
         <button onClick={() => setMobileOpen(false)} className="ml-auto rounded-md p-2 hover:bg-sidebar-accent lg:hidden" aria-label="Close navigation"><X className="size-4" /></button>
       </div>
       <nav className="flex-1 overflow-y-auto px-2 py-3" aria-label="Main navigation">
-        {NAV.map((group) => <div key={group.section} className="mb-3">
-          {!collapsed && <p className="mb-1 px-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{group.section}</p>}
-          {group.items.map((item) => {
-            const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
-            return <Link key={item.to} to={item.to} title={collapsed ? item.label : undefined} className={cn(
-              "mb-0.5 flex h-9 items-center gap-3 rounded-md px-3 text-[13px] transition-colors",
-              active ? "bg-sidebar-accent text-primary" : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
-              collapsed && "justify-center px-0",
-            )}><item.icon className={cn("size-4 shrink-0", active && "text-primary")} />{!collapsed && <span className="truncate">{item.label}</span>}{active && !collapsed && <span className="ml-auto size-1.5 rounded-full bg-primary" />}</Link>;
-          })}
-        </div>)}
+        {NAV.map((group) => (
+          <div key={group.section} className="mb-3">
+            {!collapsed && <p className="mb-1 px-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{group.section}</p>}
+            {group.items.map((item) => {
+              const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
+              return <Link key={item.to} to={item.to} title={collapsed ? item.label : undefined} className={cn(
+                "mb-0.5 flex h-9 items-center gap-3 rounded-md px-3 text-[13px] transition-colors",
+                active ? "border-l-2 border-primary bg-sidebar-accent text-primary" : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+                collapsed && "justify-center px-0",
+              )}><item.icon className={cn("size-4 shrink-0", active && "text-primary")} />{!collapsed && <span className="truncate">{item.label}</span>}{active && !collapsed && <span className="ml-auto border-l border-primary/30 pl-2 font-mono text-[9px] font-semibold tracking-[0.16em] text-primary/85">{NAV_HEX[item.to] ?? "→"}</span>}</Link>;
+            })}
+            {group.section === "Study Tools" && (
+              <button
+                type="button"
+                onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))}
+                title={collapsed ? (state.theme === "dark" ? "Light Theme" : "Dark Theme") : undefined}
+                aria-label="Toggle color theme"
+                className={cn(
+                  "mb-0.5 flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] text-muted-foreground transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+                  collapsed && "justify-center px-0",
+                )}
+              >
+                {state.theme === "dark" ? <Sun className="size-4 shrink-0" /> : <Moon className="size-4 shrink-0" />}
+                {!collapsed && <span className="truncate">{state.theme === "dark" ? "Light Theme" : "Dark Theme"}</span>}
+              </button>
+            )}
+          </div>
+        ))}
       </nav>
       <div className="border-t border-sidebar-border p-2">
         <button onClick={() => setCollapsed((v) => !v)} className="hidden h-9 w-full items-center justify-center gap-2 rounded-md text-xs text-muted-foreground hover:bg-sidebar-accent lg:flex" aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}><ChevronLeft className={cn("size-4 transition-transform", collapsed && "rotate-180")} />{!collapsed && "Collapse"}</button>
-        {!collapsed && <p className="px-2 pb-1 pt-2 text-center font-mono text-[9px] text-muted-foreground">ENEX 201 · LOCAL WORKSPACE</p>}
+        {!collapsed && (
+          <div className="px-2 pb-1 pt-2 text-center font-mono text-[9px] leading-relaxed text-muted-foreground">
+            <p>ENEX 201 · LOCAL WORKSPACE</p>
+            <p className="mt-0.5 tracking-[0.12em] text-foreground/75">© Made by Ujjwal Subedi</p>
+          </div>
+        )}
       </div>
     </aside>
   );
@@ -107,11 +165,21 @@ export function AppShell({ children }: { children: ReactNode }) {
         <PomodoroDock />
         <StudyAudioDock />
         <VideoSidePanelTrigger />
+        <AiTutorPanelTrigger />
         <button onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))} className="grid size-9 place-items-center rounded-md border bg-card text-muted-foreground hover:text-foreground" aria-label="Toggle color theme">{state.theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}</button>
       </header>
       <main className="min-w-0">{children}</main>
     </div>
     <VideoSidePanel />
+      <AiTutorPanel />
     <Toaster position="bottom-right" />
   </div>;
+}
+
+export function AppShell(props: __ComponentProps<typeof __AppShellContent>) {
+  return (
+    <AiTutorPanelProvider>
+      <__AppShellContent {...props} />
+    </AiTutorPanelProvider>
+  );
 }

@@ -75,7 +75,33 @@ export function toggleVideoSidePanel(playlist?: PlaylistKey) {
   );
 }
 
-export function VideoSidePanelTrigger({ className }: { className?: string }) {
+export function VideoSidePanelTrigger({
+  className,
+  variant = "header",
+  collapsed = false,
+}: {
+  className?: string;
+  variant?: "header" | "sidebar";
+  collapsed?: boolean;
+}) {
+  if (variant === "sidebar") {
+    return (
+      <button
+        type="button"
+        onClick={() => toggleVideoSidePanel()}
+        title={collapsed ? "Lectures" : undefined}
+        aria-label="Toggle ENEX 201 lecture video side panel"
+        className={cn(
+          "mb-0.5 flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] text-muted-foreground transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+          collapsed && "justify-center px-0",
+          className,
+        )}
+      >
+        <PanelRightOpen className="size-4 shrink-0" />
+        {!collapsed && <span className="truncate">Lectures</span>}
+      </button>
+    );
+  }
   return (
     <Button
       type="button"
