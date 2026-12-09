@@ -3,7 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Activity, Award, BookOpen, Box, BrainCircuit, ChevronLeft, CircuitBoard, Clock,
   Cpu, FileCode2, FileText, FlaskConical, FolderCode, Gauge, GraduationCap, Keyboard,
-  Library, Menu, Moon, Network, Search, Settings, Sun, Upload, X, Zap,
+  Headphones, Library, Menu, Moon, Network, PanelRightOpen, Search, Settings, Sparkles, Sun, Timer, Upload, X, Zap,
   type LucideIcon,
 } from "lucide-react";
 import type { ModulePath } from "@/components/LabUi";
@@ -35,6 +35,12 @@ const NAV: Array<{ section: string; items: Array<{ to: ModulePath; label: string
     { to: "/labs", label: "Practical Laboratory", icon: FlaskConical },
     { to: "/assignments", label: "Assignments", icon: FileCode2 },
     { to: "/exams", label: "Quizzes & Exams", icon: GraduationCap },
+  ]},
+  { section: "Study Tools", items: [
+    { to: "/pomodoro", label: "Pomodoro", icon: Timer },
+    { to: "/focus-audio", label: "Focus Audio", icon: Headphones },
+    { to: "/lectures", label: "Lectures", icon: PanelRightOpen },
+    { to: "/ai-tutor", label: "AI Tutor", icon: Sparkles },
   ]},
   { section: "Past Papers", items: [
     { to: "/past-questions", label: "Past Year Questions", icon: FileText },
@@ -76,39 +82,30 @@ function __AppShellContent({ children }: { children: ReactNode }) {
       </div>
       <nav className="flex-1 overflow-y-auto px-2 py-3" aria-label="Main navigation">
         {NAV.map((group) => (
-          <div key={group.section}>
-            <div className="mb-3">
-              {!collapsed && <p className="mb-1 px-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{group.section}</p>}
-              {group.items.map((item) => {
-                const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
-                return <Link key={item.to} to={item.to} title={collapsed ? item.label : undefined} className={cn(
-                  "mb-0.5 flex h-9 items-center gap-3 rounded-md px-3 text-[13px] transition-colors",
-                  active ? "bg-sidebar-accent text-primary" : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+          <div key={group.section} className="mb-3">
+            {!collapsed && <p className="mb-1 px-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{group.section}</p>}
+            {group.items.map((item) => {
+              const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
+              return <Link key={item.to} to={item.to} title={collapsed ? item.label : undefined} className={cn(
+                "mb-0.5 flex h-9 items-center gap-3 rounded-md px-3 text-[13px] transition-colors",
+                active ? "bg-sidebar-accent text-primary" : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+                collapsed && "justify-center px-0",
+              )}><item.icon className={cn("size-4 shrink-0", active && "text-primary")} />{!collapsed && <span className="truncate">{item.label}</span>}{active && !collapsed && <span className="ml-auto size-1.5 rounded-full bg-primary" />}</Link>;
+            })}
+            {group.section === "Study Tools" && (
+              <button
+                type="button"
+                onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))}
+                title={collapsed ? (state.theme === "dark" ? "Light Theme" : "Dark Theme") : undefined}
+                aria-label="Toggle color theme"
+                className={cn(
+                  "mb-0.5 flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] text-muted-foreground transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
                   collapsed && "justify-center px-0",
-                )}><item.icon className={cn("size-4 shrink-0", active && "text-primary")} />{!collapsed && <span className="truncate">{item.label}</span>}{active && !collapsed && <span className="ml-auto size-1.5 rounded-full bg-primary" />}</Link>;
-              })}
-            </div>
-            {group.section === "Coursework" && (
-              <div className="mb-3">
-                {!collapsed && <p className="mb-1 px-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Study Tools</p>}
-                <PomodoroDock variant="sidebar" collapsed={collapsed} />
-                <StudyAudioDock variant="sidebar" collapsed={collapsed} />
-                <VideoSidePanelTrigger variant="sidebar" collapsed={collapsed} />
-                <AiTutorPanelTrigger variant="sidebar" collapsed={collapsed} />
-                <button
-                  type="button"
-                  onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))}
-                  title={collapsed ? (state.theme === "dark" ? "Light Theme" : "Dark Theme") : undefined}
-                  aria-label="Toggle color theme"
-                  className={cn(
-                    "mb-0.5 flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] text-muted-foreground transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
-                    collapsed && "justify-center px-0",
-                  )}
-                >
-                  {state.theme === "dark" ? <Sun className="size-4 shrink-0" /> : <Moon className="size-4 shrink-0" />}
-                  {!collapsed && <span className="truncate">{state.theme === "dark" ? "Light Theme" : "Dark Theme"}</span>}
-                </button>
-              </div>
+                )}
+              >
+                {state.theme === "dark" ? <Sun className="size-4 shrink-0" /> : <Moon className="size-4 shrink-0" />}
+                {!collapsed && <span className="truncate">{state.theme === "dark" ? "Light Theme" : "Dark Theme"}</span>}
+              </button>
             )}
           </div>
         ))}
