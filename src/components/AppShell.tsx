@@ -86,6 +86,26 @@ function __AppShellContent({ children }: { children: ReactNode }) {
             )}><item.icon className={cn("size-4 shrink-0", active && "text-primary")} />{!collapsed && <span className="truncate">{item.label}</span>}{active && !collapsed && <span className="ml-auto size-1.5 rounded-full bg-primary" />}</Link>;
           })}
         </div>)}
+        <div className="mb-3">
+          {!collapsed && <p className="mb-1 px-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Study Tools</p>}
+          <PomodoroDock variant="sidebar" collapsed={collapsed} />
+          <StudyAudioDock variant="sidebar" collapsed={collapsed} />
+          <VideoSidePanelTrigger variant="sidebar" collapsed={collapsed} />
+          <AiTutorPanelTrigger variant="sidebar" collapsed={collapsed} />
+          <button
+            type="button"
+            onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))}
+            title={collapsed ? (state.theme === "dark" ? "Light Theme" : "Dark Theme") : undefined}
+            aria-label="Toggle color theme"
+            className={cn(
+              "mb-0.5 flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] text-muted-foreground transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+              collapsed && "justify-center px-0",
+            )}
+          >
+            {state.theme === "dark" ? <Sun className="size-4 shrink-0" /> : <Moon className="size-4 shrink-0" />}
+            {!collapsed && <span className="truncate">{state.theme === "dark" ? "Light Theme" : "Dark Theme"}</span>}
+          </button>
+        </div>
       </nav>
       <div className="border-t border-sidebar-border p-2">
         <button onClick={() => setCollapsed((v) => !v)} className="hidden h-9 w-full items-center justify-center gap-2 rounded-md text-xs text-muted-foreground hover:bg-sidebar-accent lg:flex" aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}><ChevronLeft className={cn("size-4 transition-transform", collapsed && "rotate-180")} />{!collapsed && "Collapse"}</button>
@@ -106,11 +126,6 @@ function __AppShellContent({ children }: { children: ReactNode }) {
           {query && <div className="absolute top-11 w-full overflow-hidden rounded-lg border bg-popover p-1 shadow-xl">{results.length ? results.map((r) => <Link key={r.to} to={r.to} onClick={() => setQuery("")} className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"><r.icon className="size-4 text-primary" />{r.label}</Link>) : <p className="p-3 text-sm text-muted-foreground">No matching module</p>}</div>}
         </div>
         <div className="ml-auto hidden items-center gap-2 rounded-md border bg-card px-3 py-1.5 font-mono text-[10px] text-muted-foreground md:flex"><span className="size-1.5 rounded-full bg-signal-emerald animate-signal-pulse" />LOCAL ENGINE ONLINE</div>
-        <PomodoroDock />
-        <StudyAudioDock />
-        <VideoSidePanelTrigger />
-        <AiTutorPanelTrigger />
-        <button onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))} className="grid size-9 place-items-center rounded-md border bg-card text-muted-foreground hover:text-foreground" aria-label="Toggle color theme">{state.theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}</button>
       </header>
       <main className="min-w-0">{children}</main>
     </div>

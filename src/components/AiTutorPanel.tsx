@@ -266,8 +266,24 @@ export function useAiTutorPanel() {
   return ctx;
 }
 
-export function AiTutorPanelTrigger() {
+export function AiTutorPanelTrigger({ variant = "header", collapsed = false }: { variant?: "header" | "sidebar"; collapsed?: boolean }) {
   const { open, toggle } = useAiTutorPanel();
+  
+  if (variant === "sidebar") {
+    return (
+      <button
+        type="button"
+        onClick={toggle}
+        title={collapsed ? "AI Tutor" : undefined}
+        aria-label="Toggle MicroLab AI Tutor side panel"
+        className={`mb-0.5 flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] transition-colors ${open ? "bg-sidebar-accent text-primary" : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-foreground"} ${collapsed ? "justify-center px-0" : ""}`}
+      >
+        <Sparkles className={`size-4 shrink-0 ${open ? "text-primary" : ""}`} />
+        {!collapsed && <span className="truncate">AI Tutor</span>}
+        {open && !collapsed && <span className="ml-auto size-1.5 rounded-full bg-primary" />}
+      </button>
+    );
+  }
   return (
     <Button
       type="button"
