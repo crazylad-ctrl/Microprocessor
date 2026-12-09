@@ -16,6 +16,34 @@ import { Toaster } from "@/components/ui/sonner";
 import { useMicroLabStore } from "@/store/microlabStore";
 import { cn } from "@/lib/utils";
 
+const NAV_HEX: Record<string, string> = {
+  "/": "00H",
+  "/learn": "01H",
+  "/simulator-8085": "85H",
+  "/simulator-8086": "86H",
+  "/architecture": "CPU",
+  "/timing": "CLK",
+  "/interfacing": "MEM",
+  "/interrupts": "INT",
+  "/hardware": "I/O",
+  "/practice": "ASM",
+  "/labs": "LAB",
+  "/assignments": "HW",
+  "/exams": "EXM",
+  "/pomodoro": "TMR",
+  "/focus-audio": "AUD",
+  "/lectures": "VID",
+  "/ai-tutor": "AI",
+  "/past-questions": "PYQ",
+  "/past-solutions": "SOL",
+  "/reference": "REF",
+  "/helping-materials": "DOC",
+  "/contribute": "ADD",
+  "/projects": "PRJ",
+  "/progress": "STS",
+  "/settings": "CFG",
+};
+
 const NAV: Array<{ section: string; items: Array<{ to: ModulePath; label: string; icon: LucideIcon }> }> = [
   { section: "Workspace", items: [
     { to: "/", label: "Dashboard", icon: Gauge },
@@ -88,9 +116,9 @@ function __AppShellContent({ children }: { children: ReactNode }) {
               const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
               return <Link key={item.to} to={item.to} title={collapsed ? item.label : undefined} className={cn(
                 "mb-0.5 flex h-9 items-center gap-3 rounded-md px-3 text-[13px] transition-colors",
-                active ? "bg-sidebar-accent text-primary" : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+                active ? "border-l-2 border-primary bg-sidebar-accent text-primary" : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
                 collapsed && "justify-center px-0",
-              )}><item.icon className={cn("size-4 shrink-0", active && "text-primary")} />{!collapsed && <span className="truncate">{item.label}</span>}{active && !collapsed && <span className="ml-auto size-1.5 rounded-full bg-primary" />}</Link>;
+              )}><item.icon className={cn("size-4 shrink-0", active && "text-primary")} />{!collapsed && <span className="truncate">{item.label}</span>}{active && !collapsed && <span className="ml-auto border-l border-primary/30 pl-2 font-mono text-[9px] font-semibold tracking-[0.16em] text-primary/85">{NAV_HEX[item.to] ?? "→"}</span>}</Link>;
             })}
             {group.section === "Study Tools" && (
               <button
