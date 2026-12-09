@@ -137,6 +137,11 @@ function __AppShellContent({ children }: { children: ReactNode }) {
           {query && <div className="absolute top-11 w-full overflow-hidden rounded-lg border bg-popover p-1 shadow-xl">{results.length ? results.map((r) => <Link key={r.to} to={r.to} onClick={() => setQuery("")} className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"><r.icon className="size-4 text-primary" />{r.label}</Link>) : <p className="p-3 text-sm text-muted-foreground">No matching module</p>}</div>}
         </div>
         <div className="ml-auto hidden items-center gap-2 rounded-md border bg-card px-3 py-1.5 font-mono text-[10px] text-muted-foreground md:flex"><span className="size-1.5 rounded-full bg-signal-emerald animate-signal-pulse" />LOCAL ENGINE ONLINE</div>
+        <PomodoroDock />
+        <StudyAudioDock />
+        <VideoSidePanelTrigger />
+        <AiTutorPanelTrigger />
+        <button onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))} className="grid size-9 place-items-center rounded-md border bg-card text-muted-foreground hover:text-foreground" aria-label="Toggle color theme">{state.theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}</button>
       </header>
       <main className="min-w-0">{children}</main>
     </div>
