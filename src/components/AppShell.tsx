@@ -7,7 +7,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { ModulePath } from "@/components/LabUi";
+import type { ComponentProps as __ComponentProps } from "react";
 import { VideoSidePanel, VideoSidePanelTrigger } from "@/components/VideoSidePanel";
+import { AiTutorPanel, AiTutorPanelProvider, AiTutorPanelTrigger } from "@/components/AiTutorPanel";
 import { StudyAudioDock } from "@/components/StudyAudioDock";
 import { PomodoroDock } from "@/components/PomodoroDock";
 import { Toaster } from "@/components/ui/sonner";
@@ -48,7 +50,7 @@ const NAV: Array<{ section: string; items: Array<{ to: ModulePath; label: string
   ]},
 ];
 
-export function AppShell({ children }: { children: ReactNode }) {
+function __AppShellContent({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { state, update } = useMicroLabStore();
   const [collapsed, setCollapsed] = useState(false);
@@ -107,11 +109,21 @@ export function AppShell({ children }: { children: ReactNode }) {
         <PomodoroDock />
         <StudyAudioDock />
         <VideoSidePanelTrigger />
+        <AiTutorPanelTrigger />
         <button onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))} className="grid size-9 place-items-center rounded-md border bg-card text-muted-foreground hover:text-foreground" aria-label="Toggle color theme">{state.theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}</button>
       </header>
       <main className="min-w-0">{children}</main>
     </div>
     <VideoSidePanel />
+      <AiTutorPanel />
     <Toaster position="bottom-right" />
   </div>;
+}
+
+export function AppShell(props: __ComponentProps<typeof __AppShellContent>) {
+  return (
+    <AiTutorPanelProvider>
+      <__AppShellContent {...props} />
+    </AiTutorPanelProvider>
+  );
 }
