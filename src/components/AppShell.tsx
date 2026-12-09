@@ -75,41 +75,52 @@ function __AppShellContent({ children }: { children: ReactNode }) {
         <button onClick={() => setMobileOpen(false)} className="ml-auto rounded-md p-2 hover:bg-sidebar-accent lg:hidden" aria-label="Close navigation"><X className="size-4" /></button>
       </div>
       <nav className="flex-1 overflow-y-auto px-2 py-3" aria-label="Main navigation">
-        {NAV.map((group) => <div key={group.section} className="mb-3">
-          {!collapsed && <p className="mb-1 px-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{group.section}</p>}
-          {group.items.map((item) => {
-            const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
-            return <Link key={item.to} to={item.to} title={collapsed ? item.label : undefined} className={cn(
-              "mb-0.5 flex h-9 items-center gap-3 rounded-md px-3 text-[13px] transition-colors",
-              active ? "bg-sidebar-accent text-primary" : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
-              collapsed && "justify-center px-0",
-            )}><item.icon className={cn("size-4 shrink-0", active && "text-primary")} />{!collapsed && <span className="truncate">{item.label}</span>}{active && !collapsed && <span className="ml-auto size-1.5 rounded-full bg-primary" />}</Link>;
-          })}
-        </div>)}
-        <div className="mb-3">
-          {!collapsed && <p className="mb-1 px-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Study Tools</p>}
-          <PomodoroDock variant="sidebar" collapsed={collapsed} />
-          <StudyAudioDock variant="sidebar" collapsed={collapsed} />
-          <VideoSidePanelTrigger variant="sidebar" collapsed={collapsed} />
-          <AiTutorPanelTrigger variant="sidebar" collapsed={collapsed} />
-          <button
-            type="button"
-            onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))}
-            title={collapsed ? (state.theme === "dark" ? "Light Theme" : "Dark Theme") : undefined}
-            aria-label="Toggle color theme"
-            className={cn(
-              "mb-0.5 flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] text-muted-foreground transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
-              collapsed && "justify-center px-0",
+        {NAV.map((group) => (
+          <div key={group.section}>
+            <div className="mb-3">
+              {!collapsed && <p className="mb-1 px-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{group.section}</p>}
+              {group.items.map((item) => {
+                const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
+                return <Link key={item.to} to={item.to} title={collapsed ? item.label : undefined} className={cn(
+                  "mb-0.5 flex h-9 items-center gap-3 rounded-md px-3 text-[13px] transition-colors",
+                  active ? "bg-sidebar-accent text-primary" : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+                  collapsed && "justify-center px-0",
+                )}><item.icon className={cn("size-4 shrink-0", active && "text-primary")} />{!collapsed && <span className="truncate">{item.label}</span>}{active && !collapsed && <span className="ml-auto size-1.5 rounded-full bg-primary" />}</Link>;
+              })}
+            </div>
+            {group.section === "Coursework" && (
+              <div className="mb-3">
+                {!collapsed && <p className="mb-1 px-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">Study Tools</p>}
+                <PomodoroDock variant="sidebar" collapsed={collapsed} />
+                <StudyAudioDock variant="sidebar" collapsed={collapsed} />
+                <VideoSidePanelTrigger variant="sidebar" collapsed={collapsed} />
+                <AiTutorPanelTrigger variant="sidebar" collapsed={collapsed} />
+                <button
+                  type="button"
+                  onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))}
+                  title={collapsed ? (state.theme === "dark" ? "Light Theme" : "Dark Theme") : undefined}
+                  aria-label="Toggle color theme"
+                  className={cn(
+                    "mb-0.5 flex h-9 w-full items-center gap-3 rounded-md px-3 text-[13px] text-muted-foreground transition-colors hover:bg-sidebar-accent/70 hover:text-sidebar-foreground",
+                    collapsed && "justify-center px-0",
+                  )}
+                >
+                  {state.theme === "dark" ? <Sun className="size-4 shrink-0" /> : <Moon className="size-4 shrink-0" />}
+                  {!collapsed && <span className="truncate">{state.theme === "dark" ? "Light Theme" : "Dark Theme"}</span>}
+                </button>
+              </div>
             )}
-          >
-            {state.theme === "dark" ? <Sun className="size-4 shrink-0" /> : <Moon className="size-4 shrink-0" />}
-            {!collapsed && <span className="truncate">{state.theme === "dark" ? "Light Theme" : "Dark Theme"}</span>}
-          </button>
-        </div>
+          </div>
+        ))}
       </nav>
       <div className="border-t border-sidebar-border p-2">
         <button onClick={() => setCollapsed((v) => !v)} className="hidden h-9 w-full items-center justify-center gap-2 rounded-md text-xs text-muted-foreground hover:bg-sidebar-accent lg:flex" aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}><ChevronLeft className={cn("size-4 transition-transform", collapsed && "rotate-180")} />{!collapsed && "Collapse"}</button>
-        {!collapsed && <p className="px-2 pb-1 pt-2 text-center font-mono text-[9px] text-muted-foreground">ENEX 201 · LOCAL WORKSPACE</p>}
+        {!collapsed && (
+          <div className="px-2 pb-1 pt-2 text-center font-mono text-[9px] leading-relaxed text-muted-foreground">
+            <p>ENEX 201 · LOCAL WORKSPACE</p>
+            <p className="mt-0.5 tracking-[0.12em] text-foreground/75">© Made by Ujjwal Subedi</p>
+          </div>
+        )}
       </div>
     </aside>
   );
