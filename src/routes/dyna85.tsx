@@ -75,28 +75,20 @@ function SevenSegDigit({
   powered: boolean;
 }) {
   const segs = powered ? (SEG_MAP[char] ?? SEG_MAP[" "]!) : SEG_MAP[" "]!;
-  const on = "#ff2b2b";
-  const off = "#2b1214";
-  const glow = powered ? "drop-shadow(0 0 4px rgba(255,43,43,0.85))" : "none";
+  const on = "#ff2626";
+  const off = "#281113";
+  const glow = powered ? "drop-shadow(0 0 5px rgba(255,38,38,0.9))" : "none";
 
   return (
-    <svg viewBox="0 0 44 72" className="h-12 w-7 sm:h-16 sm:w-10" aria-hidden="true">
-      {/* a */}
-      <polygon points="8,4 32,4 28,9 12,9" fill={segs[0] ? on : off} style={{ filter: segs[0] ? glow : "none" }} />
-      {/* b */}
-      <polygon points="34,6 34,33 29,29 29,10" fill={segs[1] ? on : off} style={{ filter: segs[1] ? glow : "none" }} />
-      {/* c */}
-      <polygon points="34,39 34,66 29,62 29,43" fill={segs[2] ? on : off} style={{ filter: segs[2] ? glow : "none" }} />
-      {/* d */}
-      <polygon points="8,68 32,68 28,63 12,63" fill={segs[3] ? on : off} style={{ filter: segs[3] ? glow : "none" }} />
-      {/* e */}
-      <polygon points="6,39 11,43 11,62 6,66" fill={segs[4] ? on : off} style={{ filter: segs[4] ? glow : "none" }} />
-      {/* f */}
-      <polygon points="6,6 11,10 11,29 6,33" fill={segs[5] ? on : off} style={{ filter: segs[5] ? glow : "none" }} />
-      {/* g */}
-      <polygon points="8,36 12,33 28,33 32,36 28,39 12,39" fill={segs[6] ? on : off} style={{ filter: segs[6] ? glow : "none" }} />
-      {/* dp */}
-      <circle cx="39" cy="65" r="3.2" fill={powered && dp ? on : off} style={{ filter: powered && dp ? glow : "none" }} />
+    <svg viewBox="0 0 46 74" className="h-11 w-6 sm:h-14 sm:w-9" aria-hidden="true">
+      <polygon points="10,5 34,5 30,10 14,10" fill={segs[0] ? on : off} style={{ filter: segs[0] ? glow : "none" }} />
+      <polygon points="36,7 34,34 29,30 31,11" fill={segs[1] ? on : off} style={{ filter: segs[1] ? glow : "none" }} />
+      <polygon points="33,40 31,67 26,63 28,44" fill={segs[2] ? on : off} style={{ filter: segs[2] ? glow : "none" }} />
+      <polygon points="6,69 30,69 26,64 10,64" fill={segs[3] ? on : off} style={{ filter: segs[3] ? glow : "none" }} />
+      <polygon points="5,40 10,44 8,63 3,67" fill={segs[4] ? on : off} style={{ filter: segs[4] ? glow : "none" }} />
+      <polygon points="8,7 13,11 11,30 6,34" fill={segs[5] ? on : off} style={{ filter: segs[5] ? glow : "none" }} />
+      <polygon points="8,37 13,34 29,34 33,37 28,40 12,40" fill={segs[6] ? on : off} style={{ filter: segs[6] ? glow : "none" }} />
+      <circle cx="40" cy="66" r="3.4" fill={powered && dp ? on : off} style={{ filter: powered && dp ? glow : "none" }} />
     </svg>
   );
 }
@@ -108,47 +100,44 @@ interface KeyDef {
   shortcut: string;
   row: number;
   col: number;
-  variant: "cmd" | "res" | "exec" | "hex";
 }
 
-// 5 columns x 5 rows spatial map (col 0 = 5 command keys, cols 1-4 = 4x4 matrix)
-const ALL_KEYS: KeyDef[] = [
-  // Left command column (col 0)
-  { id: "RES", primary: "RES", shortcut: "R", row: 0, col: 0, variant: "res" },
-  { id: "VI", primary: "V.I", shortcut: "V", row: 1, col: 0, variant: "cmd" },
-  { id: "DCR", primary: "DCR", shortcut: "J/-", row: 2, col: 0, variant: "cmd" },
-  { id: "EXEC", primary: "EXEC", shortcut: "X", row: 3, col: 0, variant: "exec" },
-  { id: "INR", primary: "INR", shortcut: "I/+", row: 4, col: 0, variant: "cmd" },
-
-  // Right 4x4 matrix (cols 1..4, rows 0..3)
-  { id: "C", primary: "C", secondary: "U1", shortcut: "C", row: 0, col: 1, variant: "hex" },
-  { id: "D", primary: "D", secondary: "U2", shortcut: "D", row: 0, col: 2, variant: "hex" },
-  { id: "E", primary: "E", secondary: "U3", shortcut: "E", row: 0, col: 3, variant: "hex" },
-  { id: "F", primary: "F", secondary: "U4", shortcut: "F", row: 0, col: 4, variant: "hex" },
-
-  { id: "8", primary: "8", secondary: "GO/H", shortcut: "8/G", row: 1, col: 1, variant: "hex" },
-  { id: "9", primary: "9", secondary: "L", shortcut: "9", row: 1, col: 2, variant: "hex" },
-  { id: "A", primary: "A", secondary: "LOAD", shortcut: "A/L", row: 1, col: 3, variant: "hex" },
-  { id: "B", primary: "B", secondary: "SAVE", shortcut: "B/W", row: 1, col: 4, variant: "hex" },
-
-  { id: "4", primary: "4", secondary: "SPH", shortcut: "4", row: 2, col: 1, variant: "hex" },
-  { id: "5", primary: "5", secondary: "SPL", shortcut: "5", row: 2, col: 2, variant: "hex" },
-  { id: "6", primary: "6", secondary: "PCH", shortcut: "6", row: 2, col: 3, variant: "hex" },
-  { id: "7", primary: "7", secondary: "PCL", shortcut: "7", row: 2, col: 4, variant: "hex" },
-
-  { id: "0", primary: "0", secondary: "SET", shortcut: "0/S", row: 3, col: 1, variant: "hex" },
-  { id: "1", primary: "1", secondary: "CODE", shortcut: "1", row: 3, col: 2, variant: "hex" },
-  { id: "2", primary: "2", secondary: "STEP", shortcut: "2/T", row: 3, col: 3, variant: "hex" },
-  { id: "3", primary: "3", secondary: "REG/I", shortcut: "3/N", row: 3, col: 4, variant: "hex" },
+// Exact physical DYNA-85 6x4 keypad geometry
+const PHYSICAL_KEYS: KeyDef[] = [
+  // Row 0
+  { id: "RES", primary: "RES", shortcut: "R", row: 0, col: 0 },
+  { id: "VI", primary: "V.I", shortcut: "V", row: 0, col: 1 },
+  { id: "C", primary: "C", secondary: "U1", shortcut: "C", row: 0, col: 2 },
+  { id: "D", primary: "D", secondary: "U2", shortcut: "D", row: 0, col: 3 },
+  { id: "E", primary: "E", secondary: "U3", shortcut: "E", row: 0, col: 4 },
+  { id: "F", primary: "F", secondary: "U4", shortcut: "F", row: 0, col: 5 },
+  // Row 1 (col 0 empty)
+  { id: "DCR", primary: "DCR", shortcut: "J/-", row: 1, col: 1 },
+  { id: "8", primary: "8", secondary: "GO/H", shortcut: "8/G", row: 1, col: 2 },
+  { id: "9", primary: "9", secondary: "L", shortcut: "9", row: 1, col: 3 },
+  { id: "A", primary: "A", secondary: "LOAD", shortcut: "A/L", row: 1, col: 4 },
+  { id: "B", primary: "B", secondary: "SAVE", shortcut: "B/W", row: 1, col: 5 },
+  // Row 2 (col 0 empty)
+  { id: "EXEC", primary: "EXEC", shortcut: "X", row: 2, col: 1 },
+  { id: "4", primary: "4", secondary: "SPH", shortcut: "4", row: 2, col: 2 },
+  { id: "5", primary: "5", secondary: "SPL", shortcut: "5", row: 2, col: 3 },
+  { id: "6", primary: "6", secondary: "PCH", shortcut: "6", row: 2, col: 4 },
+  { id: "7", primary: "7", secondary: "PCL", shortcut: "7", row: 2, col: 5 },
+  // Row 3 (col 0 empty)
+  { id: "INR", primary: "INR", shortcut: "I/+", row: 3, col: 1 },
+  { id: "0", primary: "0", secondary: "SET", shortcut: "0/S", row: 3, col: 2 },
+  { id: "1", primary: "1", secondary: "CODE", shortcut: "1", row: 3, col: 3 },
+  { id: "2", primary: "2", secondary: "STEP", shortcut: "2/T", row: 3, col: 4 },
+  { id: "3", primary: "3", secondary: "REG/I", shortcut: "3/N", row: 3, col: 5 },
 ];
 
-const LEFT_KEYS = ALL_KEYS.filter((k) => k.col === 0);
-const MATRIX_KEYS = ALL_KEYS.filter((k) => k.col > 0);
+function findPhysicalKey(row: number, col: number): KeyDef | undefined {
+  return PHYSICAL_KEYS.find((k) => k.row === row && k.col === col);
+}
 
 interface Walkthrough {
   id: string;
   title: string;
-  description: string;
   steps: Array<{ key: DynaKeyId; hint: string }>;
 }
 
@@ -156,41 +145,38 @@ const WALKTHROUGHS: Walkthrough[] = [
   {
     id: "store-byte",
     title: "1. Store 3EH at C000H",
-    description: "Learn real DYNA-85 SET mode starting from 0000.",
     steps: [
       { key: "RES", hint: "Reset monitor to FrIEnd (key R)." },
-      { key: "0", hint: "Press 0/SET (key S) — display starts at 0000." },
-      { key: "C", hint: "Type C → address shifts to 000C." },
-      { key: "0", hint: "Type 0 → address shifts to 00C0." },
-      { key: "0", hint: "Type 0 → address shifts to 0C00." },
-      { key: "0", hint: "Type 0 → address is now C000." },
-      { key: "INR", hint: "Press INR (key I) to open Data Entry at C000H." },
-      { key: "3", hint: "Type 3 (first nibble of MVI A opcode 3EH)." },
-      { key: "E", hint: "Type E → data byte is 3EH." },
-      { key: "INR", hint: "Press INR (key I) to write 3EH and advance to C001H!" },
+      { key: "0", hint: "Press 0/SET (key S) — display starts cleanly at 0000." },
+      { key: "C", hint: "Press C → shifts to 000C." },
+      { key: "0", hint: "Press 0 → shifts to 00C0." },
+      { key: "0", hint: "Press 0 → shifts to 0C00." },
+      { key: "0", hint: "Press 0 → address is now C000." },
+      { key: "INR", hint: "Press INR (key I) to switch to Data Entry at C000H." },
+      { key: "3", hint: "Press 3 (high nibble of MVI A opcode 3EH)." },
+      { key: "E", hint: "Press E → byte staged as 3EH." },
+      { key: "INR", hint: "Press INR (key I) to write 3EH and advance to C001H." },
     ],
   },
   {
     id: "run-go",
     title: "2. Run Program (GO → EXEC)",
-    description: "Load a lab preset first, then execute from C000H to see FrIEnd.",
     steps: [
-      { key: "RES", hint: "Reset to FrIEnd (key R)." },
+      { key: "RES", hint: "Reset to FrIEnd (key R). Make sure a Lab Preset is loaded." },
       { key: "8", hint: "Press 8/GO (key G) — starts at 0000." },
-      { key: "C", hint: "Type C → 000C." },
-      { key: "0", hint: "Type 0 → 00C0." },
-      { key: "0", hint: "Type 0 → 0C00." },
-      { key: "0", hint: "Type 0 → C000." },
-      { key: "EXEC", hint: "Press EXEC (key X / Enter) to execute and display FrIEnd!" },
+      { key: "C", hint: "Press C → 000C." },
+      { key: "0", hint: "Press 0 → 00C0." },
+      { key: "0", hint: "Press 0 → 0C00." },
+      { key: "0", hint: "Press 0 → C000." },
+      { key: "EXEC", hint: "Press EXEC (key X / Enter) to run and show FrIEnd!" },
     ],
   },
   {
     id: "check-reg",
     title: "3. Inspect Registers (REG)",
-    description: "Inspect Accumulator A and cycle through B, C, D, E.",
     steps: [
       { key: "RES", hint: "Reset to FrIEnd (key R)." },
-      { key: "3", hint: "Press 3/REG (key N) to enter Register mode." },
+      { key: "3", hint: "Press 3/REG (key N) to open Register Inspector." },
       { key: "A", hint: "Press A to view Accumulator A." },
       { key: "INR", hint: "Press INR (key I) to step to Register B." },
       { key: "INR", hint: "Press INR (key I) to step to Register C." },
@@ -198,48 +184,51 @@ const WALKTHROUGHS: Walkthrough[] = [
   },
   {
     id: "error-recover",
-    title: "4. See Error & Recover",
-    description: "See how DYNA-85 shows Error on an invalid command and recovers with RES.",
+    title: "4. Error & Recovery",
     steps: [
-      { key: "RES", hint: "Start cleanly at FrIEnd." },
+      { key: "RES", hint: "Start at FrIEnd." },
       { key: "EXEC", hint: "Press EXEC at FrIEnd — invalid here, so display shows Error!" },
-      { key: "RES", hint: "Press RES (key R) to clear Error and return to FrIEnd." },
+      { key: "RES", hint: "Press RES (key R) to clear Error back to FrIEnd." },
     ],
   },
 ];
 
 interface ChipSpec {
   id: string;
-  label: string;
+  maker: string;
   part: string;
+  sub: string;
   role: string;
 }
 
-const PCB_CHIPS: ChipSpec[] = [
-  { id: "cpu", label: "U4 · 8085A CPU", part: "TOSHIBA TMP8085AP-2", role: "8-bit microprocessor clocked via Y1 crystal (6.144 MHz / 3.072 MHz internal)." },
-  { id: "eprom", label: "U1 · MONITOR ROM", part: "2764 EPROM (DYNA-85)", role: "Holds the DYNA-85 monitor firmware (0000H–1FFFH, read-only) that drives FrIEnd & Error." },
-  { id: "sram", label: "U2 · USER RAM", part: "HY6264A LP-70 (8KB)", role: "Battery-backed CMOS user SRAM (C000H–DFFFH) where your opcodes and data live." },
-  { id: "8155", label: "U5 · RAM/IO/TMR", part: "NEC D8155HC-2", role: "256-byte static RAM, 22 I/O lines, and 14-bit timer/counter." },
-  { id: "8255", label: "U6 · PPI", part: "OKI M82C55A-2", role: "Programmable Peripheral Interface routed to J3 26-pin header." },
-  { id: "8279", label: "U7 · KBD/DISP", part: "TOSHIBA TMP82C79P-2", role: "Scans the 21-key tactile keypad and multiplexes the 6 red 7-segment LEDs." },
-  { id: "8253", label: "U17 · PIT", part: "M5L8253P-5", role: "Three 16-bit programmable interval timers." },
+const MAIN_CHIPS: ChipSpec[] = [
+  { id: "8155", maker: "NEC JAPAN", part: "D8155HC-2", sub: "RAM / I/O", role: "256-byte static RAM, 22 programmable I/O lines (J2), and 14-bit timer/counter." },
+  { id: "8085", maker: "TOSHIBA", part: "TMP8085AP-2", sub: "CPU · 3MHz", role: "Intel 8085A-compatible 8-bit CPU clocked at 3.072 MHz via Y1 crystal." },
+  { id: "8255", maker: "OKI", part: "M82C55A-2", sub: "8255 PPI", role: "Programmable Peripheral Interface with Ports A, B, C routed to J3 & J4." },
+  { id: "8279", maker: "TOSHIBA", part: "TMP82C79P-2", sub: "KBD / DISP", role: "Hardware keyboard/display controller scanning the 21 keys and 6-digit LED." },
 ];
 
-function findKeyAt(row: number, col: number): KeyDef | undefined {
-  return ALL_KEYS.find((k) => k.row === row && k.col === col);
-}
+const EXTRA_CHIPS: Record<string, ChipSpec> = {
+  "8253": { id: "8253", maker: "MITSUBISHI", part: "M5L8253P", sub: "U17 PIT", role: "Three independent 16-bit programmable interval timers/counters." },
+  "373": { id: "373", maker: "TI", part: "74LS373", sub: "LATCH", role: "Octal D-type transparent latch demultiplexing AD0–AD7 via ALE." },
+  "138": { id: "138", maker: "HITACHI", part: "74LS138", sub: "DECODER", role: "3-to-8 address decoder selecting ROM, RAM, and peripheral chip-selects." },
+  "08": { id: "08", maker: "HITACHI", part: "74LS08", sub: "AND GATE", role: "Quad 2-input AND gate for control bus gating." },
+  eprom: { id: "eprom", maker: "U1 · EPROM", part: "DYNA-85 MONITOR", sub: "2764 (0000H–1FFFH)", role: "Read-only 8KB Monitor ROM driving FrIEnd, Error, SET, GO, REG, and STEP." },
+  ram: { id: "ram", maker: "U2 · SRAM", part: "HY6264A LP-70", sub: "8KB CMOS RAM", role: "Battery-backed user RAM (C000H–DFFFH) storing opcodes and data." },
+  batt: { id: "batt", maker: "BATT1", part: "3.6V 60mAh NiCd", sub: "BACKUP", role: "Retains user RAM contents in HY6264A when SMPS power is switched off." },
+};
 
 export function Dyna85Page() {
   const [kit, setKit] = useState<DynaKitState>(() => createInitialKitState());
   const [soundOn, setSoundOn] = useState(true);
   const [tutorialOn, setTutorialOn] = useState(true);
-  const [showKeyHints, setShowKeyHints] = useState(true);
+  const [showKeyHints, setShowKeyHints] = useState(false);
   const [focusedKey, setFocusedKey] = useState<DynaKeyId>("0");
   const [hoveredKey, setHoveredKey] = useState<DynaKeyId | null>(null);
   const [flashingKey, setFlashingKey] = useState<DynaKeyId | null>(null);
   const [activeWalkthroughId, setActiveWalkthroughId] = useState<string | null>("store-byte");
   const [walkStep, setWalkStep] = useState(0);
-  const [selectedChip, setSelectedChip] = useState<ChipSpec>(PCB_CHIPS[0]!);
+  const [selectedChip, setSelectedChip] = useState<ChipSpec>(MAIN_CHIPS[1]!);
   const [memBase, setMemBase] = useState(0xc000);
   const audioCtxRef = useRef<AudioContext | null>(null);
 
@@ -247,13 +236,15 @@ export function Dyna85Page() {
     (isError = false) => {
       if (!soundOn || typeof window === "undefined") return;
       try {
-        const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        const Ctx =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         if (!audioCtxRef.current) audioCtxRef.current = new Ctx();
         const ctx = audioCtxRef.current;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = isError ? "sawtooth" : "triangle";
-        osc.frequency.setValueAtTime(isError ? 220 : 920, ctx.currentTime);
+        osc.frequency.setValueAtTime(isError ? 210 : 940, ctx.currentTime);
         gain.gain.setValueAtTime(isError ? 0.08 : 0.04, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (isError ? 0.16 : 0.045));
         osc.connect(gain);
@@ -274,15 +265,14 @@ export function Dyna85Page() {
 
   const expectedWalkKey: DynaKeyId | null = useMemo(() => {
     if (!tutorialOn || !activeWalkthrough) return null;
-    const step = activeWalkthrough.steps[walkStep];
-    return step ? step.key : null;
+    return activeWalkthrough.steps[walkStep]?.key ?? null;
   }, [tutorialOn, activeWalkthrough, walkStep]);
 
   const handlePress = useCallback(
     (key: DynaKeyId) => {
       setFocusedKey(key);
       setFlashingKey(key);
-      window.setTimeout(() => setFlashingKey((cur) => (cur === key ? null : cur)), 140);
+      window.setTimeout(() => setFlashingKey((cur) => (cur === key ? null : cur)), 130);
 
       setKit((prev) => {
         const next = pressDynaKey(prev, key);
@@ -291,8 +281,8 @@ export function Dyna85Page() {
       });
 
       if (tutorialOn && activeWalkthrough) {
-        const currentStep = activeWalkthrough.steps[walkStep];
-        if (currentStep && currentStep.key === key) {
+        const step = activeWalkthrough.steps[walkStep];
+        if (step && step.key === key) {
           setWalkStep((s) => s + 1);
         }
       }
@@ -311,7 +301,7 @@ export function Dyna85Page() {
           display: [...BLANK_DISPLAY],
           dpIndex: null,
           errorReason: null,
-          statusText: "SMPS Power OFF. Flip the PESS TR-PSU-SMPS01 switch (or press P) to power on.",
+          statusText: "SMPS Power OFF. Flip Power ON (or press P) to boot monitor.",
         };
       }
       return {
@@ -327,7 +317,7 @@ export function Dyna85Page() {
     });
   }, [playClick]);
 
-  // Arrow-key 2D navigation + Space select + direct shortcuts
+  // Arrow-key navigation on exact 6x4 physical keypad + Space select + direct shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -342,7 +332,6 @@ export function Dyna85Page() {
       }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
-      // Arrow key navigation across all 21 keys
       if (
         e.key === "ArrowUp" ||
         e.key === "ArrowDown" ||
@@ -350,28 +339,31 @@ export function Dyna85Page() {
         e.key === "ArrowRight"
       ) {
         e.preventDefault();
-        const cur = ALL_KEYS.find((k) => k.id === focusedKey) ?? ALL_KEYS[0]!;
+        const cur = PHYSICAL_KEYS.find((k) => k.id === focusedKey) ?? PHYSICAL_KEYS[0]!;
         let next: KeyDef | undefined;
 
         if (e.key === "ArrowUp") {
-          const maxRow = cur.col === 0 ? 4 : 3;
-          next = findKeyAt((cur.row - 1 + (maxRow + 1)) % (maxRow + 1), cur.col);
+          if (cur.col === 0) {
+            next = findPhysicalKey(3, 1); // RES -> INR
+          } else {
+            next = findPhysicalKey((cur.row + 3) % 4, cur.col);
+          }
         } else if (e.key === "ArrowDown") {
-          const maxRow = cur.col === 0 ? 4 : 3;
-          next = findKeyAt((cur.row + 1) % (maxRow + 1), cur.col);
+          if (cur.col === 0) {
+            next = findPhysicalKey(1, 1); // RES -> DCR
+          } else {
+            next = findPhysicalKey((cur.row + 1) % 4, cur.col);
+          }
         } else if (e.key === "ArrowRight") {
-          if (cur.row === 4 && cur.col === 0) {
-            next = findKeyAt(3, 1); // INR -> 0/SET
-          } else {
-            next = findKeyAt(cur.row, (cur.col + 1) % 5);
-          }
+          const minCol = cur.row === 0 ? 0 : 1;
+          const nextCol = cur.col >= 5 ? minCol : cur.col + 1;
+          next = findPhysicalKey(cur.row, nextCol);
         } else if (e.key === "ArrowLeft") {
-          if (cur.row === 4 && cur.col === 0) {
-            next = findKeyAt(3, 4); // INR -> 3/REG
-          } else {
-            next = findKeyAt(cur.row, (cur.col + 4) % 5);
-          }
+          const minCol = cur.row === 0 ? 0 : 1;
+          const nextCol = cur.col <= minCol ? 5 : cur.col - 1;
+          next = findPhysicalKey(cur.row, nextCol);
         }
+
         if (next) {
           setFocusedKey(next.id);
           setHoveredKey(null);
@@ -379,7 +371,6 @@ export function Dyna85Page() {
         return;
       }
 
-      // Space selects/presses currently focused key
       if (e.key === " " || e.code === "Space") {
         e.preventDefault();
         handlePress(focusedKey);
@@ -387,7 +378,6 @@ export function Dyna85Page() {
       }
 
       const lower = e.key.toLowerCase();
-
       if (lower === "p") {
         e.preventDefault();
         togglePower();
@@ -399,18 +389,16 @@ export function Dyna85Page() {
         return;
       }
 
-      // Direct hex 0-9, A-F
       if (/^[0-9a-f]$/.test(lower)) {
         e.preventDefault();
         handlePress(lower.toUpperCase() as DynaKeyId);
         return;
       }
 
-      // Command shortcuts (non-colliding with 0-9 and A-F)
       const shortcutMap: Record<string, DynaKeyId> = {
         r: "RES",
         escape: "RES",
-        s: "0", // SET
+        s: "0",
         i: "INR",
         "+": "INR",
         "=": "INR",
@@ -420,11 +408,11 @@ export function Dyna85Page() {
         x: "EXEC",
         enter: "EXEC",
         v: "VI",
-        g: "8", // GO
-        t: "2", // STEP
-        n: "3", // REG
-        l: "A", // LOAD
-        w: "B", // SAVE
+        g: "8",
+        t: "2",
+        n: "3",
+        l: "A",
+        w: "B",
       };
 
       const mapped = shortcutMap[lower];
@@ -457,19 +445,10 @@ export function Dyna85Page() {
     return rows;
   }, [kit.cpu.mem, memBase]);
 
-  const renderKeyButton = (k: KeyDef) => {
+  const renderPhysicalKey = (k: KeyDef) => {
     const isFocused = focusedKey === k.id;
     const isFlashing = flashingKey === k.id;
     const isWalkTarget = expectedWalkKey === k.id;
-
-    const baseColors =
-      k.variant === "res"
-        ? "bg-[#8F341A] text-[#FDFBF7] border-[#5f200e]"
-        : k.variant === "exec"
-          ? "bg-[#1E4D32] text-[#FDFBF7] border-[#133321]"
-          : k.variant === "cmd"
-            ? "bg-[#1c2836] text-[#F6F2EB] border-[#0f1720]"
-            : "bg-[#23262d] text-[#F6F2EB] border-[#111318]";
 
     return (
       <button
@@ -481,27 +460,25 @@ export function Dyna85Page() {
           setFocusedKey(k.id);
         }}
         onMouseLeave={() => setHoveredKey(null)}
-        className={`relative flex min-h-[52px] sm:min-h-[58px] touch-manipulation select-none flex-col items-center justify-center rounded border-b-4 px-1 py-1.5 font-mono transition-all active:translate-y-[2px] active:border-b-2 ${baseColors} ${
+        className={`relative flex h-12 sm:h-14 touch-manipulation select-none flex-col items-center justify-center rounded-[5px] border bg-gradient-to-b from-[#2f3339] to-[#1e2126] font-mono text-[#f4f1ea] shadow-[0_3px_0_#0d1115,inset_0_1px_0_rgba(255,255,255,0.12)] transition-all active:translate-y-[2px] active:shadow-[0_1px_0_#0d1115] ${
           isFlashing ? "translate-y-[2px] brightness-125" : "hover:brightness-110"
         } ${
-          isFocused
-            ? "ring-2 ring-amber-400 ring-offset-2 ring-offset-[#1b2b1e]"
-            : ""
-        } ${
           isWalkTarget
-            ? "animate-pulse ring-2 ring-emerald-400 ring-offset-2 ring-offset-[#1b2b1e]"
-            : ""
+            ? "animate-pulse border-emerald-400 ring-2 ring-emerald-400/90"
+            : isFocused
+              ? "border-[#e0a82e] ring-2 ring-[#e0a82e]/90"
+              : "border-[#454a52]"
         }`}
         aria-label={`${k.primary}${k.secondary ? ` ${k.secondary}` : ""} (shortcut ${k.shortcut})`}
       >
         {showKeyHints && (
-          <span className="absolute right-1 top-0.5 rounded bg-black/45 px-1 text-[9px] leading-tight text-amber-300">
+          <span className="absolute right-1 top-0.5 rounded bg-black/55 px-1 text-[8px] leading-tight text-[#f0c05a]">
             {k.shortcut}
           </span>
         )}
-        <span className="text-sm font-bold leading-none sm:text-base">{k.primary}</span>
+        <span className="text-sm font-semibold leading-none sm:text-[15px]">{k.primary}</span>
         {k.secondary && (
-          <span className="mt-1 text-[9px] font-medium tracking-tight text-amber-200/90 sm:text-[10px]">
+          <span className="mt-1 text-[9px] tracking-tight text-slate-300/85 sm:text-[10px]">
             {k.secondary}
           </span>
         )}
@@ -511,17 +488,17 @@ export function Dyna85Page() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-5 px-3 py-4 sm:px-6 sm:py-6">
-      {/* Header */}
+      {/* Compact Editorial Toolbar */}
       <div className="flex flex-col gap-3 border-b pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
-            DYNALOG (INDIA) LIMITED · REV. 5.1 · S/N #13158
+            DYNALOG (INDIA) LTD · P/N: DYNA-85 · S/N: #13158
           </p>
           <h1 className="mt-1 font-serif text-2xl font-semibold tracking-tight sm:text-3xl">
-            DYNA-85 Microprocessor Trainer Kit
+            DYNA-85 Trainer Kit
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Authentic monitor ROM (<span className="font-mono">FrIEnd</span> / <span className="font-mono">Error</span> / <span className="font-mono">0000</span> reset) with Arrow + Space navigation and interactive Key Coach.
+            Use <span className="font-mono">↑ ↓ ← →</span> + <span className="font-mono">Space</span> or direct keys (<span className="font-mono">R</span>, <span className="font-mono">S</span>, <span className="font-mono">I</span>, <span className="font-mono">J</span>, <span className="font-mono">X</span>, <span className="font-mono">G</span>, <span className="font-mono">T</span>, <span className="font-mono">N</span>). Authentic <span className="font-mono">0000</span> reset, <span className="font-mono">FrIEnd</span> &amp; <span className="font-mono">Error</span> monitor.
           </p>
         </div>
 
@@ -550,175 +527,350 @@ export function Dyna85Page() {
 
           <button
             type="button"
+            onClick={togglePower}
+            className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 font-mono text-xs font-semibold ${
+              kit.powered
+                ? "border-emerald-700/40 bg-emerald-700/10 text-emerald-800 dark:text-emerald-300"
+                : "border-rose-700/40 bg-rose-700/10 text-rose-800 dark:text-rose-300"
+            }`}
+          >
+            <Power className="size-3.5" />
+            SMPS {kit.powered ? "ON" : "OFF"}
+          </button>
+
+          <button
+            type="button"
             onClick={() => setSoundOn((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5 text-xs font-medium hover:bg-accent"
+            className="inline-flex items-center gap-1.5 rounded-md border bg-card px-2.5 py-1.5 text-xs hover:bg-accent"
+            aria-label="Toggle click audio"
           >
             {soundOn ? <Volume2 className="size-3.5" /> : <VolumeX className="size-3.5" />}
-            {soundOn ? "Click Audio" : "Muted"}
           </button>
 
           <button
             type="button"
             onClick={() => setKit(createInitialKitState())}
-            className="inline-flex items-center gap-1.5 rounded-md border bg-card px-3 py-1.5 text-xs font-medium hover:bg-accent"
+            className="inline-flex items-center gap-1.5 rounded-md border bg-card px-2.5 py-1.5 text-xs hover:bg-accent"
+            aria-label="Hard reset"
           >
             <RotateCcw className="size-3.5" />
-            Hard Reset
           </button>
         </div>
       </div>
 
-      {/* Main Trainer + Key Coach Grid */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {/* Physical Wooden DYNA-85 Board */}
-        <div className="lg:col-span-7">
-          <div className="rounded-lg border-[6px] border-[#8b5e34] bg-[#183322] p-3 shadow-xl sm:p-5">
-            {/* Top Brass / Felt Strip & PESS SMPS Switch */}
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded border border-[#2d573c] bg-[#112418] px-3 py-2 text-[#e8e3d8]">
-              <div>
-                <div className="font-mono text-[10px] tracking-widest text-amber-300/90">
-                  DYNA 85 REV. 5.1 · PESS TR-PSU-SMPS01 (+5V / ±12V)
-                </div>
-                <div className="text-xs text-emerald-200/80">
-                  Mode: <span className="font-mono font-semibold text-white">{kit.mode}</span> · Focus:{" "}
-                  <span className="font-mono font-semibold text-amber-300">{focusedKey}</span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={togglePower}
-                className={`inline-flex items-center gap-2 rounded border px-3 py-1.5 font-mono text-xs font-bold transition-colors ${
-                  kit.powered
-                    ? "border-emerald-500/60 bg-emerald-700/80 text-white"
-                    : "border-rose-500/60 bg-rose-900/80 text-rose-100"
-                }`}
-              >
-                <Power className="size-3.5" />
-                SMPS {kit.powered ? "ON" : "OFF"} (P)
-              </button>
+      {/* Main Split: Photorealistic Wooden DYNA-85 Board + Interactive Key Coach & Lab Panel */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+        {/* Photorealistic Wooden Hinged Box + PCB */}
+        <div className="xl:col-span-8">
+          <div
+            className="rounded-md border-[3px] border-[#9c7852] p-2.5 shadow-[0_14px_34px_rgba(15,29,44,0.22)] sm:p-4"
+            style={{
+              background:
+                "repeating-linear-gradient(90deg, #d7b892 0px, #cfa97e 14px, #d8ba95 28px, #c89f72 44px)",
+            }}
+          >
+            {/* Top Green Felt Lid Strip */}
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 rounded-sm bg-[#1f4f3c] px-3 py-2 shadow-inner">
+              <span className="font-mono text-xs tracking-[0.32em] text-[#d9e5dc]">DIGITAL</span>
+              <span className="rounded-[2px] bg-[#f8f9fa] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#13293d] shadow-sm sm:text-[11px]">
+                DYNALOG (INDIA) LTD · P/N: DYNA-85 · S/N: #13158
+              </span>
             </div>
 
-            {/* 6-Digit 7-Segment LED Display (DS0-DS5) */}
-            <div className="mb-4 rounded-md border-2 border-[#3b1b1e] bg-[#120708] p-3 shadow-inner">
-              <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] text-rose-200/60">
-                <span>ADDRESS FIELD (DS0–DS3)</span>
-                <span>DATA (DS4–DS5)</span>
+            {/* Deep Green PCB */}
+            <div className="relative rounded-sm border-2 border-[#0e3a24] bg-[#165937] p-3 shadow-inner sm:p-4">
+              {/* 4 Corner Mounting Screws */}
+              <span className="pointer-events-none absolute left-2 top-2 size-2.5 rounded-full border border-slate-600 bg-gradient-to-br from-slate-200 to-slate-500" />
+              <span className="pointer-events-none absolute right-2 top-2 size-2.5 rounded-full border border-slate-600 bg-gradient-to-br from-slate-200 to-slate-500" />
+              <span className="pointer-events-none absolute bottom-2 left-2 size-2.5 rounded-full border border-slate-600 bg-gradient-to-br from-slate-200 to-slate-500" />
+              <span className="pointer-events-none absolute bottom-2 right-2 size-2.5 rounded-full border border-slate-600 bg-gradient-to-br from-slate-200 to-slate-500" />
+
+              {/* Row 1: J5 +5V, J2, J3, J4 Headers & OK TESTED */}
+              <div className="mb-3 hidden items-center gap-2 px-3 sm:flex">
+                <button
+                  type="button"
+                  onClick={togglePower}
+                  title="Toggle PESS SMPS Power (P)"
+                  className="rounded-[3px] border border-slate-300 bg-[#f1f3f5] px-2.5 py-1 text-center font-mono text-[10px] font-bold leading-tight text-slate-900 shadow hover:bg-white"
+                >
+                  <div>J5</div>
+                  <div className="text-[9px] text-emerald-700">+5V</div>
+                </button>
+                <div className="flex-1 rounded-[2px] border border-[#0f171c] bg-[#181f24] py-1.5 text-center font-mono text-[10px] tracking-wider text-slate-300">
+                  J2 · 8155 I/O
+                </div>
+                <div className="flex-1 rounded-[2px] border border-[#0f171c] bg-[#181f24] py-1.5 text-center font-mono text-[10px] tracking-wider text-slate-300">
+                  J3 · 8255 PPI
+                </div>
+                <div className="flex-1 rounded-[2px] border border-[#0f171c] bg-[#181f24] py-1.5 text-center font-mono text-[10px] tracking-wider text-slate-300">
+                  J4 · 8255 PPI
+                </div>
+                <span className="rounded-full bg-[#8cf062] px-3 py-1 font-mono text-[10px] font-extrabold tracking-wider text-[#123514] shadow-sm">
+                  OK TESTED
+                </span>
               </div>
-              <div className="flex items-center justify-center gap-1.5 sm:gap-3">
-                <div className="flex items-center gap-1 sm:gap-1.5">
-                  {[0, 1, 2, 3].map((idx) => (
-                    <SevenSegDigit
-                      key={idx}
-                      char={kit.display[idx] ?? " "}
-                      dp={kit.dpIndex === idx}
-                      powered={kit.powered}
-                    />
-                  ))}
+
+              {/* Row 2: J1 Bus + 4 Large 40-pin DIP ICs + L1/L2 LEDs & EAR/MIC */}
+              <div className="mb-3 hidden grid-cols-12 gap-2.5 px-2 sm:grid">
+                {/* J1 System Bus Vertical Strip */}
+                <div className="col-span-1 flex items-center justify-center rounded-[2px] bg-[#141a1f] py-2">
+                  <span className="font-mono text-[9px] tracking-[0.22em] text-slate-400 [writing-mode:vertical-rl] rotate-180">
+                    J1 · SYSTEM BUS
+                  </span>
                 </div>
-                <div className="mx-1 h-10 w-[2px] bg-rose-950 sm:mx-2" />
-                <div className="flex items-center gap-1 sm:gap-1.5">
-                  {[4, 5].map((idx) => (
-                    <SevenSegDigit
-                      key={idx}
-                      char={kit.display[idx] ?? " "}
-                      dp={kit.dpIndex === idx}
-                      powered={kit.powered}
-                    />
-                  ))}
+
+                {/* 4 Main 40-Pin DIP ICs */}
+                <div className="col-span-9 grid grid-cols-4 gap-2">
+                  {MAIN_CHIPS.map((chip) => {
+                    const active = selectedChip.id === chip.id;
+                    return (
+                      <button
+                        key={chip.id}
+                        type="button"
+                        onClick={() => setSelectedChip(chip)}
+                        className={`flex flex-col items-center justify-center rounded-[3px] border-2 bg-[#1c2126] px-1.5 py-4 text-center font-mono transition-colors ${
+                          active
+                            ? "border-[#e0a82e] shadow-[0_0_0_1px_rgba(224,168,46,0.45)]"
+                            : "border-l-slate-300/60 border-r-slate-300/60 border-t-[#111518] border-b-[#111518] hover:border-slate-400"
+                        }`}
+                      >
+                        <span className="text-[9px] tracking-wider text-slate-400">{chip.maker}</span>
+                        <span className="mt-1 text-[11px] font-bold text-slate-100">{chip.part}</span>
+                        <span className="mt-1 text-[9px] text-emerald-300/75">{chip.sub}</span>
+                      </button>
+                    );
+                  })}
                 </div>
+
+                {/* L1 PWR, L2 RUN, EAR, MIC */}
+                <div className="col-span-2 flex flex-col justify-between rounded-[3px] bg-[#114229] px-2 py-2 font-mono text-[10px] text-emerald-100/80">
+                  <div className="flex items-center justify-between">
+                    <span>L1 PWR</span>
+                    <span
+                      className={`size-3 rounded-full border border-black/50 ${
+                        kit.powered
+                          ? "bg-[#ff2b2b] shadow-[0_0_8px_#ff2b2b]"
+                          : "bg-[#4a1818]"
+                      }`}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>L2 RUN</span>
+                    <span
+                      className={`size-3 rounded-full border border-black/50 ${
+                        kit.powered && (kit.mode === "GO_ADDR" || kit.mode === "STEP_RUN")
+                          ? "bg-[#ff2b2b] shadow-[0_0_8px_#ff2b2b]"
+                          : "bg-[#4a1818]"
+                      }`}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>EAR</span>
+                    <span className="size-3.5 rounded-full border-2 border-slate-300 bg-[#14171a]" />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span>MIC</span>
+                    <span className="size-3.5 rounded-full border-2 border-slate-300 bg-[#14171a]" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Row 3: Middle Small ICs (left) + 6-Digit 7-Segment LED Display (right) */}
+              <div className="mb-3 grid grid-cols-1 items-center gap-3 sm:grid-cols-12 sm:px-2">
+                {/* Small TTL / PIT ICs on desktop */}
+                <div className="hidden grid-cols-4 gap-1.5 sm:col-span-5 sm:grid">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedChip(EXTRA_CHIPS["8253"]!)}
+                    className={`rounded-[2px] border bg-[#1c2126] px-1 py-4 text-center font-mono ${
+                      selectedChip.id === "8253" ? "border-[#e0a82e]" : "border-slate-500/40"
+                    }`}
+                  >
+                    <div className="text-[10px] font-bold text-slate-100">M5L8253P</div>
+                    <div className="mt-0.5 text-[8px] text-emerald-300/75">U17 PIT</div>
+                  </button>
+                  {(["373", "138", "08"] as const).map((k) => {
+                    const chip = EXTRA_CHIPS[k]!;
+                    return (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={() => setSelectedChip(chip)}
+                        className={`flex items-center justify-center rounded-[2px] border bg-[#1c2126] py-3 font-mono text-[10px] text-slate-200 ${
+                          selectedChip.id === chip.id ? "border-[#e0a82e]" : "border-slate-500/40"
+                        }`}
+                      >
+                        <span className="[writing-mode:vertical-rl] rotate-180">{chip.part}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* 6-Digit Red 7-Segment Display Window */}
+                <div className="sm:col-span-7">
+                  <div className="rounded-[4px] border-2 border-[#2a1214] bg-[#140708] px-3 py-2.5 shadow-inner">
+                    <div className="flex items-center justify-center gap-1.5 sm:gap-3">
+                      <div className="flex items-center gap-1 sm:gap-1.5">
+                        {[0, 1, 2, 3].map((idx) => (
+                          <SevenSegDigit
+                            key={idx}
+                            char={kit.display[idx] ?? " "}
+                            dp={kit.dpIndex === idx}
+                            powered={kit.powered}
+                          />
+                        ))}
+                      </div>
+                      <div className="mx-1 h-10 w-[2px] bg-[#2f1517] sm:mx-2" />
+                      <div className="flex items-center gap-1 sm:gap-1.5">
+                        {[4, 5].map((idx) => (
+                          <SevenSegDigit
+                            key={idx}
+                            char={kit.display[idx] ?? " "}
+                            dp={kit.dpIndex === idx}
+                            powered={kit.powered}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-1 flex items-center justify-between px-1 font-mono text-[9px] tracking-wider text-emerald-200/75">
+                    <span>DS0 · DS1 · DS2 · DS3 (ADDR)</span>
+                    <span>DS4 · DS5 (DATA)</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Row 4: Lower Left Memory & Battery (desktop) + Exact 6x4 Physical 21-Key Keypad */}
+              <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-12 sm:px-2">
+                {/* U1 EPROM, U3 Empty Socket, U2 SRAM, BATT1 (desktop) */}
+                <div className="hidden items-end gap-2 sm:col-span-5 sm:flex">
+                  <div className="flex h-28 items-center justify-center rounded-[2px] bg-[#f8f9fa] px-1">
+                    <span className="font-mono text-[9px] font-extrabold tracking-widest text-rose-700 [writing-mode:vertical-rl] rotate-180">
+                      DYNA-85 #13158
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedChip(EXTRA_CHIPS["eprom"]!)}
+                    className={`flex h-32 flex-1 flex-col items-center justify-between rounded-[2px] border bg-[#1c2126] p-1.5 font-mono ${
+                      selectedChip.id === "eprom" ? "border-[#e0a82e]" : "border-slate-500/40"
+                    }`}
+                  >
+                    <div className="flex flex-1 items-center justify-center rounded-[1px] border-2 border-blue-500 bg-white px-1 py-1 text-center text-[9px] font-bold leading-tight text-slate-900">
+                      <span className="[writing-mode:vertical-rl]">DYNA-85 MONITOR</span>
+                    </div>
+                    <span className="mt-1 text-[8px] text-slate-300">U1</span>
+                  </button>
+
+                  <div className="flex h-32 flex-1 flex-col items-center justify-between rounded-[2px] border border-dashed border-emerald-300/40 bg-[#124229] p-1.5 font-mono text-emerald-200/60">
+                    <span className="my-auto text-[8px] tracking-wider [writing-mode:vertical-rl]">
+                      EMPTY SOCKET
+                    </span>
+                    <span className="text-[8px]">U3</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedChip(EXTRA_CHIPS["ram"]!)}
+                    className={`flex h-32 flex-1 flex-col items-center justify-between rounded-[2px] border bg-[#1c2126] p-1.5 font-mono text-slate-200 ${
+                      selectedChip.id === "ram" ? "border-[#e0a82e]" : "border-slate-500/40"
+                    }`}
+                  >
+                    <span className="my-auto text-[9px] [writing-mode:vertical-rl]">
+                      HY6264A LP-70
+                    </span>
+                    <span className="text-[8px] text-emerald-300/75">U2 RAM</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedChip(EXTRA_CHIPS["batt"]!)}
+                    className={`flex h-24 w-12 flex-col items-center justify-center rounded-md border bg-gradient-to-b from-[#2b7cd3] to-[#1a5296] px-1 text-center font-mono text-white shadow ${
+                      selectedChip.id === "batt" ? "border-[#e0a82e]" : "border-blue-300/60"
+                    }`}
+                  >
+                    <span className="text-[9px] font-bold">3.6V</span>
+                    <span className="text-[7px] opacity-90">60mAh</span>
+                    <span className="mt-1 text-[7px] opacity-80">BATT1</span>
+                  </button>
+                </div>
+
+                {/* Exact 6-column x 4-row Physical Keypad */}
+                <div className="sm:col-span-7">
+                  <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
+                    {[0, 1, 2, 3].map((row) =>
+                      [0, 1, 2, 3, 4, 5].map((col) => {
+                        const k = findPhysicalKey(row, col);
+                        if (!k) {
+                          return <div key={`empty-${row}-${col}`} aria-hidden="true" />;
+                        }
+                        return renderPhysicalKey(k);
+                      })
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom PCB Silkscreen */}
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-4 pt-1 font-mono text-[9px] tracking-widest text-emerald-200/75">
+                <span>USER RAM: C000H-DFFFH · MONITOR ROM: 0000H-1FFFH</span>
+                <span>DYNA 85 REV. 5.1</span>
               </div>
             </div>
+          </div>
 
-            {/* Live Status / Error Strip */}
+          {/* Clean Status & Selected IC Readout Strip right below the wooden box */}
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div
-              className={`mb-4 flex items-start gap-2 rounded border px-3 py-2 text-xs ${
+              className={`flex items-start gap-2 rounded-md border px-3 py-2.5 text-xs ${
                 kit.mode === "ERROR"
-                  ? "border-rose-500/60 bg-rose-950/80 text-rose-100"
+                  ? "border-rose-500/50 bg-rose-500/10 text-rose-800 dark:text-rose-200"
                   : kit.mode === "FRIEND" && kit.powered
-                    ? "border-emerald-500/50 bg-emerald-950/60 text-emerald-100"
-                    : "border-[#2d573c] bg-[#0e1f14] text-slate-200"
+                    ? "border-emerald-600/40 bg-emerald-600/10 text-emerald-900 dark:text-emerald-200"
+                    : "bg-card text-foreground"
               }`}
             >
               {kit.mode === "ERROR" ? (
-                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-rose-400" />
+                <AlertTriangle className="mt-0.5 size-4 shrink-0 text-rose-600 dark:text-rose-400" />
               ) : (
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-400" />
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
               )}
               <span>{kit.statusText}</span>
             </div>
 
-            {/* 21-Key Tactile Keypad */}
-            <div className="rounded-md border border-[#2d573c] bg-[#14261a] p-2.5 sm:p-3.5">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-emerald-200/75">
-                <span>USE ↑ ↓ ← → TO NAVIGATE · SPACE TO PRESS · R=RES S=SET I=INR J=DCR X=EXEC</span>
-              </div>
-              <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
-                {/* Col 0: 5 command keys */}
-                <div className="flex flex-col gap-1.5 sm:gap-2">
-                  {LEFT_KEYS.map((k) => renderKeyButton(k))}
-                </div>
-                {/* Cols 1-4: 4x4 hex/function matrix */}
-                <div className="col-span-4 grid grid-cols-4 gap-1.5 sm:gap-2">
-                  {MATRIX_KEYS.map((k) => renderKeyButton(k))}
-                </div>
-              </div>
-            </div>
-
-            {/* PCB DIP IC Inspector */}
-            <div className="mt-4 rounded-md border border-[#2d573c] bg-[#102116] p-3">
-              <div className="mb-2 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-emerald-300/80">
-                <Cpu className="size-3.5" />
-                PCB DIP IC Inspector (Tap an IC)
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {PCB_CHIPS.map((chip) => (
-                  <button
-                    key={chip.id}
-                    type="button"
-                    onClick={() => setSelectedChip(chip)}
-                    className={`rounded border px-2 py-1 font-mono text-[10px] transition-colors ${
-                      selectedChip.id === chip.id
-                        ? "border-amber-400 bg-[#2b2a25] text-amber-200"
-                        : "border-emerald-900 bg-[#1a1d21] text-slate-300 hover:border-emerald-600"
-                    }`}
-                  >
-                    {chip.label}
-                  </button>
-                ))}
-              </div>
-              <div className="mt-2 rounded bg-black/35 p-2 text-xs text-slate-200">
-                <span className="font-mono font-semibold text-amber-300">{selectedChip.part}</span>
-                <span className="mx-1.5 text-slate-500">·</span>
-                <span>{selectedChip.role}</span>
+            <div className="flex items-start gap-2 rounded-md border bg-card px-3 py-2.5 text-xs">
+              <Cpu className="mt-0.5 size-4 shrink-0 text-primary" />
+              <div>
+                <span className="font-mono font-semibold text-foreground">{selectedChip.part}</span>
+                <span className="mx-1.5 text-muted-foreground">·</span>
+                <span className="text-muted-foreground">{selectedChip.role}</span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Right Column: Interactive Key Coach + Presets + Registers */}
-        <div className="space-y-4 lg:col-span-5">
-          {/* Interactive Key Coach / Tutorial Card */}
+        {/* Right Side: Interactive Key Coach + Presets + Registers */}
+        <div className="space-y-4 xl:col-span-4">
           {tutorialOn && (
             <div className="rounded-lg border bg-card p-4 shadow-sm">
-              <div className="mb-3 flex items-center justify-between">
+              <div className="mb-2.5 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <GraduationCap className="size-4 text-primary" />
                   <h2 className="font-serif text-base font-semibold">Interactive Key Coach</h2>
                 </div>
                 <span className="rounded bg-accent px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-                  Inspecting: {inspectedKey}
+                  Key: {inspectedKey}
                 </span>
               </div>
 
-              {/* Live Prediction Box */}
               <div className="rounded-md border bg-background p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-sm font-bold text-foreground">
+                  <span className="font-mono text-xs font-bold text-foreground">
                     {coachPrediction.title}
                   </span>
                   <span className="rounded border bg-card px-1.5 py-0.5 font-mono text-[10px] text-primary">
-                    Key: {coachPrediction.shortcut}
+                    {coachPrediction.shortcut}
                   </span>
                 </div>
 
@@ -726,18 +878,18 @@ export function Dyna85Page() {
                   className={`mt-2 rounded border px-2.5 py-2 text-xs ${
                     coachPrediction.willError
                       ? "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300"
-                      : "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
+                      : "border-emerald-600/35 bg-emerald-600/10 text-emerald-900 dark:text-emerald-300"
                   }`}
                 >
                   <span className="font-semibold">
-                    {coachPrediction.willError ? "If you press now → Error: " : "If you press now → "}
+                    {coachPrediction.willError ? "Pressing now → Error: " : "Pressing now → "}
                   </span>
                   {coachPrediction.nowEffect}
                 </div>
 
                 <p className="mt-2 text-xs text-muted-foreground">{coachPrediction.generalRole}</p>
-                <p className="mt-1.5 font-mono text-[11px] text-foreground/80">
-                  Tip: {coachPrediction.example}
+                <p className="mt-1 font-mono text-[10px] text-foreground/80">
+                  Example: {coachPrediction.example}
                 </p>
               </div>
 
@@ -754,7 +906,7 @@ export function Dyna85Page() {
                       onClick={() => setWalkStep(0)}
                       className="font-mono text-[10px] text-primary hover:underline"
                     >
-                      Restart lesson
+                      Restart
                     </button>
                   )}
                 </div>
@@ -780,20 +932,20 @@ export function Dyna85Page() {
                 </div>
 
                 {activeWalkthrough && (
-                  <div className="mt-2.5 rounded-md border bg-background p-2.5 text-xs">
+                  <div className="mt-2 rounded-md border bg-background p-2.5 text-xs">
                     {walkStep >= activeWalkthrough.steps.length ? (
                       <div className="flex items-center gap-2 font-medium text-emerald-700 dark:text-emerald-400">
                         <CheckCircle2 className="size-4 shrink-0" />
-                        Walkthrough complete! Try another lesson or test your own opcodes.
+                        Lesson complete!
                       </div>
                     ) : (
                       <div>
                         <div className="flex items-center justify-between font-mono text-[10px] text-muted-foreground">
                           <span>
-                            STEP {walkStep + 1} OF {activeWalkthrough.steps.length}
+                            STEP {walkStep + 1} / {activeWalkthrough.steps.length}
                           </span>
                           <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                            NEXT KEY: {activeWalkthrough.steps[walkStep]?.key}
+                            PRESS: {activeWalkthrough.steps[walkStep]?.key}
                           </span>
                         </div>
                         <p className="mt-1 text-foreground">
@@ -841,8 +993,8 @@ export function Dyna85Page() {
 
           {/* Live 8085 Registers & Flags */}
           <div className="rounded-lg border bg-card p-4 shadow-sm">
-            <h2 className="mb-2.5 font-serif text-base font-semibold">8085A Internal Registers & Flags</h2>
-            <div className="grid grid-cols-4 gap-1.5 font-mono text-xs sm:grid-cols-5">
+            <h2 className="mb-2.5 font-serif text-base font-semibold">8085A Registers &amp; Flags</h2>
+            <div className="grid grid-cols-5 gap-1.5 font-mono text-xs">
               {(
                 [
                   ["A", hex2(kit.cpu.A)],
@@ -857,7 +1009,7 @@ export function Dyna85Page() {
                   ["SP", hex4(kit.cpu.SP)],
                 ] as const
               ).map(([label, val]) => (
-                <div key={label} className="rounded border bg-background px-2 py-1.5 text-center">
+                <div key={label} className="rounded border bg-background px-1.5 py-1.5 text-center">
                   <div className="text-[10px] text-muted-foreground">{label}</div>
                   <div className="font-bold text-foreground">{val}</div>
                 </div>
@@ -890,13 +1042,13 @@ export function Dyna85Page() {
         </div>
       </div>
 
-      {/* User RAM Inspector (C000H-C07FH) */}
+      {/* User SRAM Inspector */}
       <div className="rounded-lg border bg-card p-4 shadow-sm">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-serif text-base font-semibold">User SRAM Inspector (HY6264A)</h2>
             <p className="text-xs text-muted-foreground">
-              Monitor ROM is 0000H–1FFFH (read-only). User programs & data live in C000H–DFFFH.
+              Monitor ROM is 0000H–1FFFH (read-only). User programs &amp; data live in C000H–DFFFH.
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5 font-mono text-xs">
@@ -906,7 +1058,9 @@ export function Dyna85Page() {
                 type="button"
                 onClick={() => setMemBase(base)}
                 className={`rounded border px-2.5 py-1 ${
-                  memBase === base ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-accent"
+                  memBase === base
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "bg-background hover:bg-accent"
                 }`}
               >
                 {hex4(base)}H
