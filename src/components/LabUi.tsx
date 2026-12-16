@@ -13,8 +13,8 @@ export function PageHeader({ eyebrow, title, description, actions }: { eyebrow: 
 
 export function Panel({ title, subtitle, action, children, className, flush = false }: { title?: string; subtitle?: string; action?: ReactNode; children: ReactNode; className?: string; flush?: boolean }) {
   return <section className={cn("min-w-0 overflow-hidden rounded-lg border bg-card shadow-sm", className)}>
-    {(title || action) && <div className="flex min-h-12 items-center gap-3 border-b px-4 py-3"><div className="min-w-0"><h2 className="text-sm font-medium">{title}</h2>{subtitle && <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>}</div>{action && <div className="ml-auto">{action}</div>}</div>}
-    <div className={cn(!flush && "p-4")}>{children}</div>
+    {(title || action) && <div className="flex min-h-12 flex-wrap items-center gap-2 border-b px-3 py-2.5 sm:gap-3 sm:px-4 sm:py-3"><div className="min-w-0 flex-1"><h2 className="text-sm font-medium">{title}</h2>{subtitle && <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>}</div>{action && <div className="ml-auto flex flex-wrap items-center gap-2">{action}</div>}</div>}
+    <div className={cn(!flush && "p-3 sm:p-4")}>{children}</div>
   </section>;
 }
 
@@ -44,5 +44,5 @@ export function formatNumber(value: number, bits: 8 | 16 | 20, format: NumberFor
 }
 
 export function BitRow({ value, bits = 8 }: { value: number; bits?: 8 | 16 }) {
-  return <div className="flex gap-1">{Array.from({ length: bits }, (_, i) => bits - 1 - i).map((bit) => <span key={bit} className={cn("grid h-6 min-w-5 flex-1 place-items-center rounded border font-mono text-[10px]", (value & (1 << bit)) !== 0 ? "border-primary/40 bg-primary/15 text-primary" : "bg-muted text-muted-foreground")}>{(value >> bit) & 1}</span>)}</div>;
+  return <div className="flex gap-1 overflow-x-auto pb-1">{Array.from({ length: bits }, (_, i) => bits - 1 - i).map((bit) => <span key={bit} className={cn("grid h-6 min-w-5 flex-1 place-items-center rounded border font-mono text-[10px]", (value & (1 << bit)) !== 0 ? "border-primary/40 bg-primary/15 text-primary" : "bg-muted text-muted-foreground")}>{(value >> bit) & 1}</span>)}</div>;
 }

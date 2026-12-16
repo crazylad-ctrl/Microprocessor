@@ -102,7 +102,7 @@ function __AppShellContent({ children }: { children: ReactNode }) {
 
   const sidebar = (
     <aside className={cn(
-      "fixed inset-y-0 left-0 z-50 flex flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200",
+      "fixed inset-y-0 left-0 z-50 flex max-w-[85vw] flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width,transform] duration-200",
       collapsed ? "w-16" : "w-64",
       mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0",
     )}>
@@ -155,23 +155,25 @@ function __AppShellContent({ children }: { children: ReactNode }) {
     </aside>
   );
 
-  return <div className="min-h-screen bg-background">
+  return <div className="min-h-screen overflow-x-clip bg-background">
     {sidebar}
     {mobileOpen && <button aria-label="Close navigation overlay" onClick={() => setMobileOpen(false)} className="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm lg:hidden" />}
     <div className={cn("min-h-screen transition-[padding] duration-200", collapsed ? "lg:pl-16" : "lg:pl-64")}>
-      <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur-xl md:px-6">
-        <button onClick={() => setMobileOpen(true)} className="rounded-md p-2 hover:bg-accent lg:hidden" aria-label="Open navigation"><Menu className="size-5" /></button>
-        <div className="relative w-full max-w-md">
+      <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/90 px-3 backdrop-blur-xl sm:h-16 sm:gap-3 sm:px-4 md:px-6">
+        <button onClick={() => setMobileOpen(true)} className="shrink-0 rounded-md p-2 hover:bg-accent lg:hidden" aria-label="Open navigation"><Menu className="size-5" /></button>
+        <div className="relative min-w-0 flex-1 max-w-md">
           <Search className="pointer-events-none absolute left-3 top-2.5 size-4 text-muted-foreground" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find a laboratory or tool…" aria-label="Search modules" className="h-9 w-full rounded-md border bg-card pl-9 pr-3 text-sm outline-none placeholder:text-muted-foreground focus:ring-1 focus:ring-ring" />
-          {query && <div className="absolute top-11 w-full overflow-hidden rounded-lg border bg-popover p-1 shadow-xl">{results.length ? results.map((r) => <Link key={r.to} to={r.to} onClick={() => setQuery("")} className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"><r.icon className="size-4 text-primary" />{r.label}</Link>) : <p className="p-3 text-sm text-muted-foreground">No matching module</p>}</div>}
+          {query && <div className="absolute left-0 right-0 top-11 z-50 max-h-[60vh] overflow-y-auto rounded-lg border bg-popover p-1 shadow-xl">{results.length ? results.map((r) => <Link key={r.to} to={r.to} onClick={() => setQuery("")} className="flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"><r.icon className="size-4 text-primary" />{r.label}</Link>) : <p className="p-3 text-sm text-muted-foreground">No matching module</p>}</div>}
         </div>
         <div className="ml-auto hidden items-center gap-2 rounded-md border bg-card px-3 py-1.5 font-mono text-[10px] text-muted-foreground md:flex"><span className="size-1.5 rounded-full bg-signal-emerald animate-signal-pulse" />LOCAL ENGINE ONLINE</div>
-        <PomodoroDock />
-        <StudyAudioDock />
-        <VideoSidePanelTrigger />
-        <AiTutorPanelTrigger />
-        <button onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))} className="grid size-9 place-items-center rounded-md border bg-card text-muted-foreground hover:text-foreground" aria-label="Toggle color theme">{state.theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}</button>
+        <div className="hidden sm:flex items-center gap-2">
+          <PomodoroDock />
+          <StudyAudioDock />
+          <VideoSidePanelTrigger />
+          <AiTutorPanelTrigger />
+        </div>
+        <button onClick={() => update((s) => ({ ...s, theme: s.theme === "dark" ? "light" : "dark" }))} className="grid size-9 shrink-0 place-items-center rounded-md border bg-card text-muted-foreground hover:text-foreground" aria-label="Toggle color theme">{state.theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}</button>
       </header>
       <main className="min-w-0">{children}</main>
     </div>

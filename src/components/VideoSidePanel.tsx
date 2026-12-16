@@ -341,7 +341,7 @@ export function VideoSidePanel({
     <aside
       style={{ width: `${width}px`, maxWidth: "calc(100vw - 16px)" }}
       className={cn(
-        "fixed inset-y-0 right-0 z-50 flex border-l bg-background/95 shadow-2xl backdrop-blur-xl",
+        "fixed inset-y-0 right-0 max-w-[100vw] z-50 flex border-l bg-background/95 shadow-2xl backdrop-blur-xl",
         className,
       )}
       aria-label="ENEX 201 Lecture Video Side Panel"

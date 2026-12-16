@@ -435,7 +435,7 @@ export function AiTutorPanel() {
   return (
     <aside
       style={{ width }}
-      className="fixed inset-y-0 right-0 z-50 flex max-w-[95vw] flex-col border-l bg-background shadow-2xl"
+      className="fixed inset-y-0 right-0 max-w-[100vw] z-50 flex max-w-[95vw] flex-col border-l bg-background shadow-2xl"
     >
       <div
         onMouseDown={() => {
