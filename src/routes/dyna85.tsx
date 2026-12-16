@@ -84,7 +84,7 @@ function SevenSegDigit({ char, dp, powerOn }: { char: string; dp?: boolean; powe
   const off = "#310E11";
   const glow = "drop-shadow(0 0 4px rgba(255,34,51,0.9))";
   return (
-    <svg viewBox="0 0 36 56" className="h-[46px] w-[30px] sm:h-[52px] sm:w-[34px]" aria-hidden="true">
+    <svg viewBox="0 0 36 56" className="h-[38px] w-[24px] xs:h-[44px] xs:w-[28px] sm:h-[52px] sm:w-[34px]" aria-hidden="true">
       <polygon points="7,4 27,4 24,8 10,8" fill={segs[0] ? on : off} style={segs[0] ? { filter: glow } : undefined} />
       <polygon points="28,5 30,7 28,25 25,27 23,24 25,9" fill={segs[1] ? on : off} style={segs[1] ? { filter: glow } : undefined} />
       <polygon points="25,29 28,31 26,49 24,51 21,47 23,32" fill={segs[2] ? on : off} style={segs[2] ? { filter: glow } : undefined} />
@@ -689,14 +689,14 @@ function Dyna85Page() {
         {/* === WOODEN BOX + GREEN PCB REPLICA === */}
         <div className="overflow-x-auto">
           <div
-            className="min-w-[660px] rounded-[6px] border-2 border-[#9B7344] p-3.5 shadow-[0_18px_40px_rgba(15,29,44,0.28)]"
+            className="w-full rounded-[6px] border-2 border-[#9B7344] p-2 sm:p-3.5 shadow-[0_18px_40px_rgba(15,29,44,0.28)]"
             style={{
               background:
                 "repeating-linear-gradient(92deg, #D9B88C 0px, #D2AE7F 18px, #DEC096 36px, #CCA575 54px)",
             }}
           >
             {/* Top Wooden Lip & Green Felt Lid Strip */}
-            <div className="mb-2.5 flex items-center justify-between rounded-[3px] border border-[#8E693D] bg-[#1D4E31] px-3 py-1.5 shadow-inner">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5 rounded-[3px] border border-[#8E693D] bg-[#1D4E31] px-2.5 py-1.5 sm:mb-2.5 sm:px-3 shadow-inner">
               <span className="font-mono text-xs font-bold tracking-[0.25em] text-[#E6DEC8]/90">
                 DIGITAL
               </span>
@@ -707,7 +707,7 @@ function Dyna85Page() {
 
             {/* === GREEN SOLDER-MASK PCB (DYNA 85 REV. 5.1) === */}
             <div
-              className="relative rounded-[4px] border-2 border-[#0E361E] p-3.5 text-white shadow-inner"
+              className="relative rounded-[4px] border-2 border-[#0E361E] p-2.5 sm:p-3.5 text-white shadow-inner"
               style={{
                 background:
                   "radial-gradient(circle at 25% 20%, #247242 0%, #195630 55%, #124224 100%)",
@@ -720,7 +720,7 @@ function Dyna85Page() {
               <div className="pointer-events-none absolute bottom-2 right-2 size-3 rounded-full border border-zinc-500 bg-gradient-to-br from-zinc-200 to-zinc-500 shadow" />
 
               {/* TOP EDGE: Power Harness + J2 / J3 / J4 IDC Headers */}
-              <div className="mb-3 flex items-center gap-2 pl-4 pr-4">
+              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 px-2 sm:mb-3 sm:px-4">
                 <button
                   type="button"
                   onClick={() => setPowerOn((p) => !p)}
@@ -733,7 +733,7 @@ function Dyna85Page() {
                 {(["J2 · 8155 I/O", "J3 · 8255 PPI", "J4 · 8255 PPI"] as const).map((hdr) => (
                   <div
                     key={hdr}
-                    className="flex h-6 flex-1 items-center justify-center rounded-[2px] border border-zinc-700 bg-[#181A1C] font-mono text-[9px] tracking-widest text-zinc-400 shadow-inner"
+                    className="hidden h-6 flex-1 items-center justify-center rounded-[2px] border border-zinc-700 bg-[#181A1C] font-mono text-[9px] tracking-widest text-zinc-400 shadow-inner md:flex"
                   >
                     {hdr}
                   </div>
@@ -744,9 +744,9 @@ function Dyna85Page() {
               </div>
 
               {/* MAIN PCB BODY: Left Bus J1 + Center ICs + Right Display & Keypad */}
-              <div className="grid grid-cols-[26px_1fr] gap-2.5">
+              <div className="grid grid-cols-1 gap-2.5 md:grid-cols-[26px_1fr]">
                 {/* J1 50-pin Left Expansion Bus */}
-                <div className="flex flex-col items-center justify-between py-2">
+                <div className="hidden flex-col items-center justify-between py-2 md:flex">
                   <div className="flex h-56 w-5 flex-col items-center justify-center rounded-[2px] border border-zinc-700 bg-[#181A1C] shadow-inner">
                     <span className="-rotate-90 whitespace-nowrap font-mono text-[9px] tracking-widest text-zinc-400">
                       J1 · SYSTEM BUS
@@ -762,7 +762,7 @@ function Dyna85Page() {
                 {/* PCB Core Area */}
                 <div className="flex flex-col gap-3">
                   {/* UPPER IC BANK: 40-Pin DIP Chips + Audio/LEDs */}
-                  <div className="grid grid-cols-[repeat(4,minmax(0,1fr))_96px] gap-2.5">
+                  <div className="order-2 grid grid-cols-2 gap-2 sm:grid-cols-4 md:order-1 md:grid-cols-[repeat(4,minmax(0,1fr))_96px] md:gap-2.5">
                     {[
                       { id: "U_8155", top: "NEC JAPAN", main: "D8155HC-2", sub: "RAM / I/O" },
                       { id: "U4", top: "TOSHIBA", main: "TMP8085AP-2", sub: "CPU · 3MHz" },
@@ -829,9 +829,9 @@ function Dyna85Page() {
                   </div>
 
                   {/* LOWER HALF: Left (8253 + Monitor EPROM + SRAM + Battery) | Right (7-Segment + 21-Key Keypad) */}
-                  <div className="grid grid-cols-[1.05fr_1.45fr] gap-3">
+                  <div className="order-1 grid grid-cols-1 gap-3 md:order-2 md:grid-cols-[1.05fr_1.45fr]">
                     {/* Left Lower PCB */}
-                    <div className="flex flex-col justify-between gap-2.5">
+                    <div className="order-2 flex flex-col justify-between gap-2.5 md:order-1">
                       {/* Middle Glue Logic Row */}
                       <div className="grid grid-cols-[1.2fr_1fr_1fr_1fr] gap-1.5">
                         <button
@@ -919,7 +919,7 @@ function Dyna85Page() {
                     </div>
 
                     {/* Right Lower PCB: 6-Digit 7-Segment LED + 21-Key DYNA-85 Keypad */}
-                    <div className="flex flex-col gap-3">
+                    <div className="order-1 flex flex-col gap-2.5 sm:gap-3 md:order-2">
                       {/* 6-Digit Red 7-Segment Display Module (DS0-DS3 | DS4-DS5) */}
                       <div>
                         <div className="flex items-center justify-between rounded-[3px] border-2 border-[#0E0707] bg-[#160708] px-2.5 py-2 shadow-[inset_0_2px_10px_rgba(0,0,0,0.9)]">
@@ -952,20 +952,20 @@ function Dyna85Page() {
                       </div>
 
                       {/* Exact 21-Key DYNA-85 Tactile Keypad */}
-                      <div className="grid grid-cols-[118px_1fr] gap-2.5">
+                      <div className="grid grid-cols-[minmax(88px,0.34fr)_1fr] gap-1.5 sm:grid-cols-[118px_1fr] sm:gap-2.5">
                         {/* Left Command Keys: RES, V.I, DCR, EXEC, INR */}
                         <div className="grid grid-cols-2 grid-rows-4 gap-1.5">
                           <button
                             type="button"
                             onClick={() => handleCommand("RES")}
-                            className="flex h-12 flex-col items-center justify-center rounded-[3px] border border-zinc-600 bg-gradient-to-b from-[#2E3136] to-[#1A1C1F] font-mono text-xs font-bold tracking-wider text-zinc-100 shadow-[0_3px_0_#0A0B0D] active:translate-y-[2px] active:shadow-none"
+                            className="flex h-11 touch-manipulation select-none flex-col items-center justify-center rounded-[3px] border border-zinc-600 bg-gradient-to-b from-[#2E3136] to-[#1A1C1F] font-mono text-[11px] font-bold tracking-wider text-zinc-100 shadow-[0_3px_0_#0A0B0D] active:translate-y-[2px] active:shadow-none sm:h-12 sm:text-xs"
                           >
                             RES
                           </button>
                           <button
                             type="button"
                             onClick={() => handleCommand("VI")}
-                            className="flex h-12 flex-col items-center justify-center rounded-[3px] border border-zinc-600 bg-gradient-to-b from-[#2E3136] to-[#1A1C1F] font-mono text-xs font-bold tracking-wider text-zinc-100 shadow-[0_3px_0_#0A0B0D] active:translate-y-[2px] active:shadow-none"
+                            className="flex h-11 touch-manipulation select-none flex-col items-center justify-center rounded-[3px] border border-zinc-600 bg-gradient-to-b from-[#2E3136] to-[#1A1C1F] font-mono text-[11px] font-bold tracking-wider text-zinc-100 shadow-[0_3px_0_#0A0B0D] active:translate-y-[2px] active:shadow-none sm:h-12 sm:text-xs"
                           >
                             V.I
                           </button>
@@ -973,7 +973,7 @@ function Dyna85Page() {
                           <button
                             type="button"
                             onClick={() => handleCommand("DCR")}
-                            className="flex h-12 flex-col items-center justify-center rounded-[3px] border border-zinc-600 bg-gradient-to-b from-[#2E3136] to-[#1A1C1F] font-mono text-xs font-bold tracking-wider text-zinc-100 shadow-[0_3px_0_#0A0B0D] active:translate-y-[2px] active:shadow-none"
+                            className="flex h-11 touch-manipulation select-none flex-col items-center justify-center rounded-[3px] border border-zinc-600 bg-gradient-to-b from-[#2E3136] to-[#1A1C1F] font-mono text-[11px] font-bold tracking-wider text-zinc-100 shadow-[0_3px_0_#0A0B0D] active:translate-y-[2px] active:shadow-none sm:h-12 sm:text-xs"
                           >
                             DCR
                           </button>
@@ -981,7 +981,7 @@ function Dyna85Page() {
                           <button
                             type="button"
                             onClick={() => handleCommand("EXEC")}
-                            className="flex h-12 flex-col items-center justify-center rounded-[3px] border border-zinc-600 bg-gradient-to-b from-[#2E3136] to-[#1A1C1F] font-mono text-xs font-bold tracking-wider text-zinc-100 shadow-[0_3px_0_#0A0B0D] active:translate-y-[2px] active:shadow-none"
+                            className="flex h-11 touch-manipulation select-none flex-col items-center justify-center rounded-[3px] border border-zinc-600 bg-gradient-to-b from-[#2E3136] to-[#1A1C1F] font-mono text-[11px] font-bold tracking-wider text-zinc-100 shadow-[0_3px_0_#0A0B0D] active:translate-y-[2px] active:shadow-none sm:h-12 sm:text-xs"
                           >
                             EXEC
                           </button>
@@ -989,7 +989,7 @@ function Dyna85Page() {
                           <button
                             type="button"
                             onClick={() => handleCommand("INR")}
-                            className="flex h-12 flex-col items-center justify-center rounded-[3px] border border-zinc-600 bg-gradient-to-b from-[#2E3136] to-[#1A1C1F] font-mono text-xs font-bold tracking-wider text-zinc-100 shadow-[0_3px_0_#0A0B0D] active:translate-y-[2px] active:shadow-none"
+                            className="flex h-11 touch-manipulation select-none flex-col items-center justify-center rounded-[3px] border border-zinc-600 bg-gradient-to-b from-[#2E3136] to-[#1A1C1F] font-mono text-[11px] font-bold tracking-wider text-zinc-100 shadow-[0_3px_0_#0A0B0D] active:translate-y-[2px] active:shadow-none sm:h-12 sm:text-xs"
                           >
                             INR
                           </button>
@@ -1002,7 +1002,7 @@ function Dyna85Page() {
                               key={k.hex}
                               type="button"
                               onClick={() => handleHexKey(k.code, k.reg)}
-                              className="flex h-12 flex-col items-center justify-center rounded-[3px] border border-zinc-600 bg-gradient-to-b from-[#2E3136] to-[#1A1C1F] px-0.5 text-zinc-100 shadow-[0_3px_0_#0A0B0D] transition-colors hover:border-amber-400/70 active:translate-y-[2px] active:shadow-none"
+                              className="flex h-11 touch-manipulation select-none flex-col items-center justify-center rounded-[3px] border border-zinc-600 bg-gradient-to-b from-[#2E3136] to-[#1A1C1F] px-0.5 text-zinc-100 shadow-[0_3px_0_#0A0B0D] transition-colors hover:border-amber-400/70 active:translate-y-[2px] active:shadow-none sm:h-12"
                             >
                               <span className="font-mono text-sm font-bold leading-none">{k.hex}</span>
                               <span className="mt-1 font-mono text-[9px] font-semibold tracking-tight text-zinc-300">
@@ -1018,7 +1018,7 @@ function Dyna85Page() {
               </div>
 
               {/* Bottom Silkscreen */}
-              <div className="mt-2.5 flex items-center justify-between px-4 font-mono text-[9px] tracking-[0.2em] text-emerald-100/70">
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 px-2 font-mono text-[8px] tracking-[0.14em] text-emerald-100/70 sm:px-4 sm:text-[9px] sm:tracking-[0.2em]">
                 <span>USER RAM: C000H–DFFFH · MONITOR ROM: 0000H–1FFFH</span>
                 <span>DYNA 85 REV. 5.1</span>
               </div>
