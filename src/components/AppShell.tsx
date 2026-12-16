@@ -1,3 +1,4 @@
+import { Code2 } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
@@ -20,6 +21,8 @@ const NAV_HEX: Record<string, string> = {
   "/": "00H",
   "/learn": "01H",
   "/simulator-8085": "85H",
+  "/dyna85": "D85",
+  "/code-lab": "ASM",
   "/simulator-8086": "86H",
   "/architecture": "CPU",
   "/timing": "CLK",
@@ -51,6 +54,8 @@ const NAV: Array<{ section: string; items: Array<{ to: ModulePath; label: string
   ]},
   { section: "Simulation", items: [
     { to: "/simulator-8085", label: "8085 Simulator", icon: Cpu },
+      { to: "/dyna85", label: "DYNA-85 Trainer Kit", icon: Cpu },
+      { to: "/code-lab", label: "8085 Code Practice Lab", icon: Code2 },
     { to: "/simulator-8086", label: "8086 Simulator", icon: BrainCircuit },
     { to: "/architecture", label: "Architecture Explorer", icon: Box },
     { to: "/timing", label: "Timing Diagram Studio", icon: Activity },

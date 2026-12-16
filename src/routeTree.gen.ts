@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiTutorRouteImport } from './routes/ai-tutor'
 import { Route as ArchitectureRouteImport } from './routes/architecture'
 import { Route as AssignmentsRouteImport } from './routes/assignments'
+import { Route as CodeLabRouteImport } from './routes/code-lab'
 import { Route as ContributeRouteImport } from './routes/contribute'
+import { Route as Dyna85RouteImport } from './routes/dyna85'
 import { Route as ExamsRouteImport } from './routes/exams'
 import { Route as FocusAudioRouteImport } from './routes/focus-audio'
 import { Route as HardwareRouteImport } from './routes/hardware'
@@ -55,9 +57,19 @@ const AssignmentsRoute = AssignmentsRouteImport.update({
   path: '/assignments',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CodeLabRoute = CodeLabRouteImport.update({
+  id: '/code-lab',
+  path: '/code-lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContributeRoute = ContributeRouteImport.update({
   id: '/contribute',
   path: '/contribute',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Dyna85Route = Dyna85RouteImport.update({
+  id: '/dyna85',
+  path: '/dyna85',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExamsRoute = ExamsRouteImport.update({
@@ -166,7 +178,9 @@ export interface FileRoutesByFullPath {
   '/ai-tutor': typeof AiTutorRoute
   '/architecture': typeof ArchitectureRoute
   '/assignments': typeof AssignmentsRoute
+  '/code-lab': typeof CodeLabRoute
   '/contribute': typeof ContributeRoute
+  '/dyna85': typeof Dyna85Route
   '/exams': typeof ExamsRoute
   '/focus-audio': typeof FocusAudioRoute
   '/hardware': typeof HardwareRoute
@@ -193,7 +207,9 @@ export interface FileRoutesByTo {
   '/ai-tutor': typeof AiTutorRoute
   '/architecture': typeof ArchitectureRoute
   '/assignments': typeof AssignmentsRoute
+  '/code-lab': typeof CodeLabRoute
   '/contribute': typeof ContributeRoute
+  '/dyna85': typeof Dyna85Route
   '/exams': typeof ExamsRoute
   '/focus-audio': typeof FocusAudioRoute
   '/hardware': typeof HardwareRoute
@@ -221,7 +237,9 @@ export interface FileRoutesById {
   '/ai-tutor': typeof AiTutorRoute
   '/architecture': typeof ArchitectureRoute
   '/assignments': typeof AssignmentsRoute
+  '/code-lab': typeof CodeLabRoute
   '/contribute': typeof ContributeRoute
+  '/dyna85': typeof Dyna85Route
   '/exams': typeof ExamsRoute
   '/focus-audio': typeof FocusAudioRoute
   '/hardware': typeof HardwareRoute
@@ -250,7 +268,9 @@ export interface FileRouteTypes {
     | '/ai-tutor'
     | '/architecture'
     | '/assignments'
+    | '/code-lab'
     | '/contribute'
+    | '/dyna85'
     | '/exams'
     | '/focus-audio'
     | '/hardware'
@@ -277,7 +297,9 @@ export interface FileRouteTypes {
     | '/ai-tutor'
     | '/architecture'
     | '/assignments'
+    | '/code-lab'
     | '/contribute'
+    | '/dyna85'
     | '/exams'
     | '/focus-audio'
     | '/hardware'
@@ -304,7 +326,9 @@ export interface FileRouteTypes {
     | '/ai-tutor'
     | '/architecture'
     | '/assignments'
+    | '/code-lab'
     | '/contribute'
+    | '/dyna85'
     | '/exams'
     | '/focus-audio'
     | '/hardware'
@@ -332,7 +356,9 @@ export interface RootRouteChildren {
   AiTutorRoute: typeof AiTutorRoute
   ArchitectureRoute: typeof ArchitectureRoute
   AssignmentsRoute: typeof AssignmentsRoute
+  CodeLabRoute: typeof CodeLabRoute
   ContributeRoute: typeof ContributeRoute
+  Dyna85Route: typeof Dyna85Route
   ExamsRoute: typeof ExamsRoute
   FocusAudioRoute: typeof FocusAudioRoute
   HardwareRoute: typeof HardwareRoute
@@ -385,11 +411,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AssignmentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/code-lab': {
+      id: '/code-lab'
+      path: '/code-lab'
+      fullPath: '/code-lab'
+      preLoaderRoute: typeof CodeLabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contribute': {
       id: '/contribute'
       path: '/contribute'
       fullPath: '/contribute'
       preLoaderRoute: typeof ContributeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dyna85': {
+      id: '/dyna85'
+      path: '/dyna85'
+      fullPath: '/dyna85'
+      preLoaderRoute: typeof Dyna85RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/exams': {
@@ -540,7 +580,9 @@ const rootRouteChildren: RootRouteChildren = {
   AiTutorRoute: AiTutorRoute,
   ArchitectureRoute: ArchitectureRoute,
   AssignmentsRoute: AssignmentsRoute,
+  CodeLabRoute: CodeLabRoute,
   ContributeRoute: ContributeRoute,
+  Dyna85Route: Dyna85Route,
   ExamsRoute: ExamsRoute,
   FocusAudioRoute: FocusAudioRoute,
   HardwareRoute: HardwareRoute,
